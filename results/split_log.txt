@@ -1,0 +1,2 @@
+Banking77 train: 10003 rows; dropped 26 whose text is in a held-out set
+train.csv 8482 rows   val.csv 1595 rows (1495 Banking77 + 100 out of scope)   seed 42
