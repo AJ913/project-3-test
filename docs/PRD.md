@@ -65,7 +65,7 @@ Validation targets are stricter than the limits because the frozen test and fiel
 |---|---|---|---|---|---|
 | Send everything to a person | Today's safe pole | Passes all three safety terms | Auto-routes 0% | Rs 12,000 per 1,000, fails two terms (brief p.7) | Eliminated, 8 Dec |
 | Keep the bank's keyword router | Ordered regex rules, first match wins | Cheap, explainable, 73.2% auto-routed | 43 of 119 fraud left in wrong queues; 23.0% misroutes | Rs 63,877 per 1,000 on validation (`results/val/keyword.json`) | Eliminated as the product, kept as the reference, 8 Dec |
-| TF-IDF plus logistic regression with a confidence threshold and a fraud rule | Classical baseline, operating point chosen on validation | Strong on short, keyword-rich text; probabilities give a threshold | Untested | Stage 2, `results/val/baseline.json` | Open, decided Tue 8 Dec |
+| TF-IDF plus logistic regression with a confidence threshold and a fraud rule | Classical baseline, operating point chosen on validation | Strong on short, keyword-rich text; probabilities give a threshold | Cuts confidence on other people's wording: field A auto-routes only 36.7% | Rs 2,729 per 1,000, fraud missed 0 of 119 on validation (`results/val/baseline.json`, DEC-004) | Kept as the ship candidate, 8 Dec |
 | Small PyTorch model (mean of embeddings) | Neural model with its own threshold | Can learn wording beyond exact keywords | Needs more care; confidence is model-specific | Stage 3 | Open, decided Wed 9 Dec |
 
 ## G: Guardrails. When the system refuses and hands over

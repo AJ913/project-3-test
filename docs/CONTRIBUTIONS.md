@@ -26,9 +26,9 @@ Marks are individual. Each member's marks rest on that member's own commits, rev
 | Field | Entry |
 |---|---|
 | Role | Data and Evaluation Owner; Baseline and Operating-Point Owner; Neural Model Owner; Product and Field Owner |
-| Files I own | `src/settings.py`, `src/text.py`, `src/data.py`, `src/audit.py`, `src/keyword_router.py`, `docs/PRD.md`, `docs/DATA_AUDIT.md`, `docs/DECISIONS.md`, `data/splits/` |
+| Files I own | `src/settings.py`, `src/text.py`, `src/data.py`, `src/audit.py`, `src/keyword_router.py`, `src/baseline.py`, `src/sweep.py`, `src/chart.py`, `src/ablate.py`, `src/errors.py`, `config/operating_point.json`, `docs/PRD.md`, `docs/DATA_AUDIT.md`, `docs/DECISIONS.md`, `data/splits/` |
 | Pull requests I authored | <#n> |
 | Pull requests I reviewed | |
-| Decisions I own | DEC-001, DEC-002, DEC-003 |
+| Decisions I own | DEC-001 to DEC-005 |
 | The one number I will defend, and its file | Keyword router leaves 43 of 119 validation fraud messages in a wrong queue, `results/val/keyword.json` |
 | My chapter in the main video (start time) | |
