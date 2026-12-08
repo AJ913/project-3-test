@@ -10,7 +10,7 @@ Build 3, Cohort 2, IIT Gandhinagar PG Diploma in AI-ML and Agentic AI Engineerin
 |---|---|---|
 | 1 Frame | Mon 7 Dec | Done (committed Tue 8 Dec): PRD, data audit, leak-free split, keyword router scored |
 | 2 Baseline | Tue 8 Dec | Done: baseline scored, operating point chosen (DEC-004), trade-off chart, error sheet started |
-| 3 Neural | Wed 9 Dec | To do |
+| 3 Neural | Wed 9 Dec | Model, loss log and curve, stopping rule, neural operating point, comparison and field sample A done; field sample B and the main video still to do |
 | 4 Freeze | Thu 10 Dec | To do |
 
 ## Results on validation (not the verdict)
@@ -21,7 +21,7 @@ Validation is `data/splits/val.csv`: 1,495 Banking77 messages and 100 out-of-sco
 |---|---|---|---|---|---|---|
 | Keyword router (the client's) | 43 FAIL | 2 PASS | 23.0% FAIL | 73.2% PASS | Rs 63,877 FAIL | `results/val/keyword.json` |
 | TF-IDF plus logistic regression | 0 PASS | 4 PASS | 1.3% PASS | 80.8% PASS | Rs 2,729 PASS | `results/val/baseline.json` |
-| PyTorch model | | | | | | Stage 3 |
+| PyTorch model (mean of embeddings) | 0 PASS | 8 PASS | 1.3% PASS | 74.7% PASS | Rs 3,416 PASS | `results/val/neural.json` |
 
 ## Verdict on the frozen test
 
@@ -39,6 +39,9 @@ Frozen-test runs at tag `v1-freeze`, written by `client/accept.py test`. No froz
 bash setup.sh                     # CPU-only PyTorch and the libraries (a few minutes)
 python client/build_data.py       # downloads and checks the data; builds the frozen test (under a minute)
 bash run_baseline.sh              # rebuilds the split, scores the keyword router, trains and scores the baseline (about 1 minute)
+bash run_neural.sh                # trains the neural model, redraws its loss curve and trade-off chart, scores it (about 30 seconds)
+python src/loss_chart.py          # redraws results/neural_loss.png from results/neural_loss.csv
+bash score_field_b.sh             # once data/field_b.csv exists: agreement, leak check and all three systems scored
 python src/chart.py baseline      # regenerates results/baseline_tradeoff.png from saved results (seconds)
 python src/keyword_router.py --text "I lost my card"     # route one message with the client's keyword router
 ```
@@ -75,19 +78,23 @@ A message is normalised the same way the client's scorer does, turned into a TF-
 | Keyword router is the reference only | Ship as is: Rs 63,877 per 1,000, 43 of 119 fraud missed | DEC-003 |
 | Baseline operating point: threshold 0.50, fraud rule 0.05 | No fraud rule at 0.70 (72.6% auto, Rs 3,488); lowest cost 0.20/0.55 (Rs 2,513 but fragile on fraud); most automation 0.30 (13 of 100 out of scope, fails) | DEC-004 |
 | Baseline model: 77 intents + out of scope, words and word pairs | Train on 7 queues (2 fraud missed, Rs 5,076); no out-of-scope training (Rs 2,739); single words (7 of 100 out of scope) | DEC-005 |
-| Operating point for the neural model | | Stage 3 |
+| Neural model: mean of embeddings, kept epoch 11 | LSTM and larger embeddings not tried, reasons given | DEC-006 |
+| Operating point for the neural model: 0.92 + fraud 0.05 | 0.50 (41 of 100 out of scope); 0.85 (1 fraud missed); 0.90 (11 of 100 out of scope); 0.95 (68.9% auto) | DEC-007 |
+| Baseline stays the ship candidate | Neural: Rs 3,416 vs Rs 2,729 on validation; 4 of 90 fraud missed on field sample A vs 0 | DEC-008 |
 | The one change from the error sheet | | Stage 4 |
 
-**Stopping rule for the neural model:** <the rule, and the epoch where it stopped> (Stage 3).
+**Stopping rule for the neural model** (written in `src/settings.py` before training): keep the weights of the epoch with the lowest validation loss, and stop when validation loss has not improved for 5 epochs in a row, or at 60 epochs. Validation loss was lowest (0.629) at epoch 11, rose for the next 5 epochs, so training stopped at epoch 16 and epoch 11 was kept (`results/neural_loss.csv`, `results/neural_loss.png`).
+
+![Neural loss curves](results/neural_loss.png)
 
 ## Field samples
 
 | Sample | What it is | Result | Evidence |
 |---|---|---|---|
-| A | 360 banking and card messages written for CLINC150 | Keyword router: 26 of 90 fraud missed, Rs 151,078 per 1,000. Baseline: 0 of 90 fraud missed, but only 36.7% auto-routed and 7.6% misroutes, Rs 8,711 per 1,000 | `results/field/a_keyword.json`, `results/field/a_baseline.json` |
-| B | 40 messages written by people outside the team; collection started (`docs/FIELD_B_COLLECTION.md`) | Stage 3 | `results/field/` |
+| A | 360 banking and card messages written for CLINC150 | Keyword router: 26 of 90 fraud missed, Rs 151,078 per 1,000. Baseline: 0 of 90 fraud missed, 36.7% auto-routed, 7.6% misroutes, Rs 8,711. Neural: 4 of 90 fraud missed, 37.2% auto-routed, 7.5% misroutes, Rs 30,867 | `results/field/a_keyword.json`, `results/field/a_baseline.json`, `results/field/a_neural.json` |
+| B | 40 messages written by people outside the team; collection started (`docs/FIELD_B_COLLECTION.md`) | Not yet collected; `bash score_field_b.sh` scores it in one command | `results/field/b_*.json`, `results/field/b_agreement.txt` |
 
-On field sample A the baseline stays safe on fraud but auto-routes less than half as often as on validation, because CLINC150 writers word their requests differently from Banking77. That is early evidence against the client's third claim, "our customers write the same way as the messages in your data"; field sample B tests it with Indian wording.
+On field sample A both models auto-route less than half as often as on validation, and the neural model misses 4 fraud messages ("please stop my account", "how to report a lost card") at 0.96 to 1.00 confidence, because CLINC150 writers word their requests differently from Banking77. That is early evidence against the client's third claim, "our customers write the same way as the messages in your data"; field sample B tests it with Indian wording.
 
 ## The client's three claims
 
@@ -102,6 +109,7 @@ On field sample A the baseline stays safe on fraud but auto-routes less than hal
 - Training data is UK/EU banking language: 0 mentions of UPI, rupee, KYC, Aadhaar, NEFT or IMPS, and no Hinglish (`results/audit.txt`).
 - Out-of-scope training uses only 100 CLINC150 messages; general questions phrased like "where does X come from" are still routed to ACCOUNT (`docs/ERROR_SHEET.csv`).
 - The fraud rule sends more messages to a person; on validation it costs about 3 points of automation compared with no rule at the same threshold (`results/val/baseline_sweep.csv`).
+- The neural model is overconfident: on field sample A it left 4 fraud messages in ACCOUNT or CARDS at 0.96 or higher confidence, so a confidence threshold cannot catch them (`results/field/a_neural.json`).
 - The 50-message label read has one reader so far (`docs/label_read.csv`).
 
 ## Team and roles

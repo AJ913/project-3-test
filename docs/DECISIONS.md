@@ -11,6 +11,9 @@ Write each decision on the day you take it, with the numbers that decided it. Ea
 | DEC-003 | Tue 8 Dec | The bank's keyword router is the reference, not the product | Adi | <reviewer> |
 | DEC-004 | Tue 8 Dec | Baseline operating point: threshold 0.50 plus a fraud rule at 0.05 | Adi | <reviewer> |
 | DEC-005 | Tue 8 Dec | Baseline model: 77 intents plus out of scope, words and word pairs | Adi | <reviewer> |
+| DEC-006 | Tue 8 Dec | Neural model and stopping rule: mean of embeddings, patience 5, kept epoch 11 | Adi | <reviewer> |
+| DEC-007 | Tue 8 Dec | Neural operating point: threshold 0.92 plus the fraud rule at 0.05 | Adi | <reviewer> |
+| DEC-008 | Tue 8 Dec | The baseline stays the ship candidate over the neural model | Adi | <reviewer> |
 
 ### DEC-001 Fix the validation split before any model
 
@@ -79,3 +82,42 @@ Write each decision on the day you take it, with the numbers that decided it. Ea
   3. **Single words only** (`results/val/baseline_unigram.json`): Rs 2,362 (Rs 367 cheaper) and 84.7% auto-routed, but out of scope auto-routed rises to 7 of 100 and misroutes to 1.6%. We keep word pairs because the PRD target is at most 5 out of scope, and pairs such as "not recognised" carry the fraud meaning.
 - **E, Explain and record:** keep the intent model with word pairs and out-of-scope training. Unigrams are a candidate to revisit at Stage 4 if the error sheet shows out-of-scope is not the costly error.
 - **What would change this decision:** the error sheet (R5) showing that word pairs cause the costliest misroutes.
+
+### DEC-006 Neural model and stopping rule
+
+- **Date and owner:** Tue 8 Dec 2026, Adi. **Reviewed by:** <name>, in pull request <#n>.
+- **P, Partition:** trained on `data/splits/train.csv` plus `data/oos_train.csv`; validation loss on `data/splits/val.csv`. Seed 42; retraining gives a byte-identical `models/neural_v1.pt`.
+- **Model (`src/neural.py`):** words from the normalisation rule in `src/text.py`; vocabulary of every training word; `nn.EmbeddingBag(V, 64, mode="mean")`; one linear layer to 78 classes (77 intents + out of scope); cross-entropy; Adam, learning rate 0.005, batch 64. Queue probability = sum over its intents, as for the baseline.
+- **Stopping rule, written in `src/settings.py` before the first run:** keep the weights of the epoch with the lowest validation loss; stop when validation loss has not improved for 5 epochs in a row, or at 60 epochs.
+- **Result (`results/neural_loss.csv`, `results/neural_loss.png`):** validation loss fell from 2.50 to its lowest, 0.629, at epoch 11, while training loss kept falling to 0.058 at epoch 16; validation loss rose for 5 epochs after epoch 11 (0.634 to 0.654), so training stopped at epoch 16 and epoch 11 was kept. The gap between the curves after epoch 8 is the overfitting shape in the brief.
+- **Alternatives not taken this week:** an LSTM (the brief's stretch; word order is unlikely to help on 10-word messages and it would need its own threshold); a larger embedding (more parameters for 8,582 messages would widen the overfitting gap).
+- **What would change this decision:** a validation loss below 0.629 from a variant scored the same way.
+
+### DEC-007 Neural operating point: threshold 0.92 and the fraud rule at 0.05
+
+- **Date and owner:** Tue 8 Dec 2026, Adi. **Reviewed by:** <name>, in pull request <#n>.
+- **P, Partition:** `data/splits/val.csv`; sweep of 22 thresholds by 8 fraud thresholds = 176 points (`results/val/neural_sweep.csv`, chart `results/neural_tradeoff.png`). The baseline's 0.50 was not reused, because confidence belongs to the model that produced it.
+- **Result** (`results/val/neural.json`): fraud missed 0 of 119; out of scope auto-routed 8 of 100; misroutes 15 of 1,191 (1.3%); auto-routed 74.7%; Rs 3,416 per 1,000. All five terms pass, with thin margins on out of scope (2 messages) and automation (4.7 points).
+- **Alternatives eliminated, each scored by `accept.py`:**
+  1. **Baseline's threshold 0.50** (`results/val/neural_t050_like_baseline.json`): 41 of 100 out of scope auto-routed and 1 fraud missed. The neural model is far more confident than the baseline, so 0.50 means something different for it.
+  2. **0.85** (`results/val/neural_t085.json`): 1 fraud missed, 13 of 100 out of scope. Fails two terms.
+  3. **0.90** (`results/val/neural_t090.json`): Rs 3,305 and 76.4% auto-routed, but 11 of 100 out of scope (limit 10). Fails.
+  4. **0.95** (`results/val/neural_t095.json`): 5 of 100 out of scope, but only 68.9% auto-routed (floor 70%). Fails.
+- **Sweep grid widened:** the neural model's useful thresholds sit above 0.90, so `src/sweep.py` now also tries 0.91 to 0.99 and fraud thresholds 0.01 and 0.02 (176 points). The baseline sweep was rerun on the wider grid; its chosen point and `results/val/baseline.json` are unchanged (DEC-004 stands).
+- **E, Explain and record:** 0.92 is the only region where every term passes (0.91 to 0.93 in the sweep); it is the neural model's operating point for the comparison.
+- **What would change this decision:** a neural variant with better calibration on out-of-scope messages.
+
+### DEC-008 The baseline stays the ship candidate
+
+- **Date and owner:** Tue 8 Dec 2026, Adi. **Reviewed by:** <name>, in pull request <#n>.
+- **Comparison on validation, each at its own operating point:**
+
+| System | Fraud missed (of 119) | Out of scope auto (of 100) | Misroutes | Auto-routed | Cost per 1,000 | File |
+|---|---|---|---|---|---|---|
+| Keyword router | 43 | 2 | 23.0% | 73.2% | Rs 63,877 | `results/val/keyword.json` |
+| Baseline, 0.50 + fraud 0.05 | 0 | 4 | 1.3% | 80.8% | Rs 2,729 | `results/val/baseline.json` |
+| Neural, 0.92 + fraud 0.05 | 0 | 8 | 1.3% | 74.7% | Rs 3,416 | `results/val/neural.json` |
+
+- **V, Verified where we did not tune, field sample A:** baseline 0 of 90 fraud missed, 36.7% auto-routed, Rs 8,711 (`results/field/a_baseline.json`); neural **4 of 90 fraud missed**, 37.2% auto-routed, Rs 30,867 (`results/field/a_neural.json`). The neural model sent "please stop my account" and "i want my account locked out" to ACCOUNT at 0.98 to 1.00 confidence, and "how to report a lost card" twice to CARDS at 0.96. Its confidence is high even when it is wrong, so the fraud rule never fires.
+- **E, Explain and record:** the baseline is cheaper by Rs 687 per 1,000 on validation, auto-routes 6.1 points more, auto-routes half as many out-of-scope messages, and is the only one of the two that kept every fraud message safe on field sample A. It stays the ship candidate. The neural model is still frozen and tested at Stage 4 as the brief requires.
+- **What would change this decision:** field sample B showing the baseline missing fraud that the neural model catches.
