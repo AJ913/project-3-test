@@ -23,6 +23,8 @@ Validation is `data/splits/val.csv`: 1,495 Banking77 messages and 100 out-of-sco
 | TF-IDF plus logistic regression | 0 PASS | 4 PASS | 1.3% PASS | 80.8% PASS | Rs 2,729 PASS | `results/val/baseline.json` |
 | PyTorch model (mean of embeddings) | 0 PASS | 8 PASS | 1.3% PASS | 74.7% PASS | Rs 3,416 PASS | `results/val/neural.json` |
 | PyTorch model, our own embedding layer | 0 PASS | 8 PASS | 1.3% PASS | 74.7% PASS | Rs 3,416 PASS | `results/val/neural_own.json` |
+| Baseline, stopwords removed (alternative) | 0 PASS | 3 PASS | 2.1% PASS | 81.3% PASS | Rs 2,919 PASS | `results/val/baseline_stop_safe.json` |
+| Neural, stopwords removed (alternative, both embeddings) | 1 PASS | 10 PASS | 2.3% PASS | 76.9% PASS | Rs 4,725 PASS | `results/val/neural_stop.json` |
 
 ## Verdict on the frozen test
 
@@ -48,7 +50,7 @@ bash score_field_b.sh             # once data/field_b.csv exists: agreement, lea
 python src/chart.py baseline      # regenerates results/baseline_tradeoff.png from saved results (seconds)
 python src/keyword_router.py --text "I lost my card"     # route one message with the client's keyword router
 python -m pytest -q               # guardrail, contract and reproducibility tests
-python src/stopwords.py           # stopword-removal experiment (DEC-011, DEC-012); --show prints the list and the protected words
+bash run_stopwords.sh             # stopword versions of all three models (DEC-011 to DEC-013); python src/stopwords.py --show prints the list
 ```
 
 `src/predict.py` routes one message with the saved baseline (or `--model neural`) and prints the queue or HUMAN, the confidence and the reason; `--json` gives machine-readable output. Empty or nonsense input goes to HUMAN. `python -m pytest -q` runs 30 guardrail and reproducibility tests (about 6 seconds). All settings that change results live in `src/settings.py` and `config/operating_point.json`; the seed is 42.
@@ -103,7 +105,7 @@ A message is normalised the same way the client's scorer does, turned into a TF-
 | Neural model: mean of embeddings, kept epoch 11 | LSTM and larger embeddings not tried, reasons given | DEC-006 |
 | Operating point for the neural model: 0.92 + fraud 0.05 | 0.50 (41 of 100 out of scope); 0.85 (1 fraud missed); 0.90 (11 of 100 out of scope); 0.95 (68.9% auto) | DEC-007 |
 | Keep both embedding layers (library and our own) | Identical numbers on validation and field A, so neither replaces the other | DEC-009 |
-| No stopword removal; any stopword list keeps negations and fraud signal words | Removing stopwords (negations protected): Rs 2,919 vs Rs 2,729 on validation and 4 of 90 fraud missed on field A vs 0 | DEC-011, DEC-012 |
+| No stopword removal in the shipped models; stopword versions of all three kept alongside; any stopword list keeps negations and fraud signal words | Removing stopwords (negations protected): Rs 2,919 vs Rs 2,729 on validation and 4 of 90 fraud missed on field A vs 0 | DEC-011 to DEC-013 |
 | Baseline stays the ship candidate | Neural: Rs 3,416 vs Rs 2,729 on validation; 4 of 90 fraud missed on field sample A vs 0 | DEC-008 |
 | The one change from the error sheet: weight out-of-scope training 5x | Predicted 4 to at most 2 out of scope; got 4 (unchanged), Rs 2,746 vs Rs 2,729; v1 kept | DEC-010 |
 

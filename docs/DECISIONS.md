@@ -18,6 +18,7 @@ Write each decision on the day you take it, with the numbers that decided it. Ea
 | DEC-010 | Tue 8 Dec | The one change from the error sheet: weight out-of-scope training 5x. It did not help; keep v1 | Adi | <reviewer> |
 | DEC-011 | Wed 9 Dec | Do not remove stopwords: it costs money and leaks fraud on field sample A | Adi | <reviewer> |
 | DEC-012 | Wed 9 Dec | A stopword list may never contain negations or fraud signal words; full list dropped | Adi | <reviewer> |
+| DEC-013 | Wed 9 Dec | Stopword versions of all three models kept alongside; the shipped models stay without stopword removal | Adi | <reviewer> |
 
 ### DEC-001 Fix the validation split before any model
 
@@ -174,3 +175,22 @@ Write each decision on the day you take it, with the numbers that decided it. Ea
 - **Result with the protected list** (`results/val/baseline_stop_safe.json`, `results/field/a_baseline_stop_safe.json`): validation fraud missed 0 of 119, out of scope 3 of 100, misroutes 2.1%, auto-routed 81.3%, Rs 2,919 (Rs 190 more than no removal); field sample A fraud missed **4 of 90** (against 0 with no removal), Rs 31,478.
 - **E, Explain and record:** even with every negation protected, removing stopwords leaks fraud on other people's wording, so DEC-011 stands: the shipped models remove no words.
 - **Note:** the plan's entry for claim 2 (the vendor's 93%) becomes DEC-013.
+
+### DEC-013 Stopword versions of every model, kept alongside the shipped ones
+
+- **Date and owner:** Wed 9 Dec 2026, Adi. **Reviewed by:** <name>, in pull request <#n>.
+- **P, Partition:** `data/splits/` unchanged since commit a871318 (Stage 1); `python src/data.py` rebuilds it byte for byte and `accept.py leaks` passes. Stopwords are removed in memory only, with the protected list of DEC-012.
+- **O, One change:** each model retrained with stopwords removed, everything else equal (`run_stopwords.sh`). The neural versions (`src/neural_stopwords.py`) get their own operating point from their own sweep: 0.80 with fraud rule 0.05 is the cheapest point where every term passes (`results/val/neural_stop_sweep.csv`). Their validation loss is lowest at epoch 8 (0.723, against 0.629 without stopword removal; `results/neural_stop_loss.csv`).
+- **Results:**
+
+| Model | Stopwords | Val fraud missed (of 119) | Val out of scope (of 100) | Val misroutes | Val auto-routed | Val cost per 1,000 | Field A fraud missed (of 90) | Field A cost per 1,000 |
+|---|---|---|---|---|---|---|---|---|
+| Baseline | kept | 0 | 4 | 1.3% | 80.8% | Rs 2,729 | 0 | Rs 8,711 |
+| Baseline | removed | 0 | 3 | 2.1% | 81.3% | Rs 2,919 | 4 | Rs 31,478 |
+| Neural (nn.EmbeddingBag) | kept | 0 | 8 | 1.3% | 74.7% | Rs 3,416 | 4 | Rs 30,867 |
+| Neural (nn.EmbeddingBag) | removed | 1 | 10 | 2.3% | 76.9% | Rs 4,725 | 3 | Rs 25,344 |
+| Neural (own embedding) | removed | 1 | 10 | 2.3% | 76.9% | Rs 4,725 | 3 | Rs 25,344 |
+
+Files: `results/val/{baseline,baseline_stop_safe,neural,neural_stop,neural_own_stop}.json` and the matching `results/field/a_*.json`.
+- **E, Explain and record:** removing stopwords makes the baseline worse on field A (0 to 4 fraud missed) and makes the neural model worse on validation (Rs 1,309 more, fraud and out-of-scope both at their limits), though slightly better on field A (4 to 3 fraud missed). No stopword version beats the shipped baseline on any term that matters, so the shipped models stay without stopword removal; the stopword versions stay in the repository as the compared alternative.
+- **Note:** the plan's entry for claim 2 (the vendor's 93%) becomes DEC-014.
