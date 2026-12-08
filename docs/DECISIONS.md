@@ -15,6 +15,7 @@ Write each decision on the day you take it, with the numbers that decided it. Ea
 | DEC-007 | Tue 8 Dec | Neural operating point: threshold 0.92 plus the fraud rule at 0.05 | Adi | <reviewer> |
 | DEC-008 | Tue 8 Dec | The baseline stays the ship candidate over the neural model | Adi | <reviewer> |
 | DEC-009 | Tue 8 Dec | Keep both embedding layers: nn.EmbeddingBag and our own, in separate files | Adi | <reviewer> |
+| DEC-010 | Tue 8 Dec | The one change from the error sheet: weight out-of-scope training 5x. It did not help; keep v1 | Adi | <reviewer> |
 
 ### DEC-001 Fix the validation split before any model
 
@@ -131,3 +132,16 @@ Write each decision on the day you take it, with the numbers that decided it. Ea
 - **Result:** identical training run, best validation loss 0.629 at epoch 11, stopped at 16 (`results/neural_own_loss.csv`); the 176-point sweep is identical, so the same operating point 0.92 + fraud 0.05 is chosen; validation Rs 3,416, fraud missed 0 of 119, out of scope 8 of 100 (`results/val/neural_own.json`); field sample A 4 of 90 fraud missed (`results/field/a_neural_own.json`).
 - **E, Explain and record:** both are kept: `neural` (library layer) is the official neural system for the freeze; `neural_own` shows we can build the embedding ourselves and explain every line. Same numbers means DEC-007 and DEC-008 stand.
 - **What would change this decision:** none; a change to the layer (for example weighting words by TF-IDF instead of a plain mean) would be a new entry.
+
+### DEC-010 The one change from the error sheet: weight out-of-scope training messages 5 times
+
+- **Date and owner:** Tue 8 Dec 2026, Adi. **Reviewed by:** <name>, in pull request <#n>.
+- **The 30 rows (`docs/ERROR_SHEET.csv`), rule written before reading:** all 17 auto-routed misroutes of the baseline at its operating point; then the neural model's misroutes at its operating point not already listed (6); then the most confident misroutes of the baseline at threshold 0.30 (the "most automation" alternative of DEC-004) not already listed (7), to reach 30. The `note` column names each row's source.
+- **Tag counts:** two_queues 10, oos_as_banking 10, map_disagreement 2, too_short 2, other 2, two_requests 1, unseen_word 1, negation 1, label_noise 1. **fraud_signal_missed: 0.**
+- **Pricing:** each misroute costs Rs 40; no tag hides a fraud message (Rs 2,040). two_queues rows follow the official map (for example ATM fees are CHARGES), so they call for change requests to the bank, not a model change. oos_as_banking is the costliest tag we can act on: it also eats the margin on the out-of-scope term, which is the tightest on the frozen test (limit 30 of 300).
+- **Prediction, written before the run:** weighting each of the 100 `oos_train` messages 5 times in training (`src/settings.py` BASELINE_V2, `python src/baseline.py train --v2`) would cut out-of-scope messages auto-routed on validation from 4 to at most 2 of 100, keep fraud missed at 0, and keep cost within Rs 100 of Rs 2,729. Same operating point (0.50, fraud 0.05), so only one thing changes.
+- **Result:** validation (`results/val/baseline_v2.json`): out of scope auto-routed **4 of 100, unchanged**; fraud missed 0; misroutes 18 of 1,290 (1.4%, one more); auto-routed 80.9%; Rs 2,746 (Rs 17 more). Field sample A (`results/field/a_baseline_v2.json`): fraud missed 0 of 90; auto-routed 37.5% (from 36.7%); misroutes 8.1% (from 7.6%); Rs 8,722 (from Rs 8,711).
+- **Why it did not move:** the 4 out-of-scope messages the baseline auto-routes ("where do eggs come from", "where do black holes come from", "how many countries are democracies", a jobs question) share words with banking intents ("where ... come from" with source of funds, "countries" with country support). More weight on 100 generic examples does not teach the model those specific phrasings; it needs more varied out-of-scope training text, which we do not have.
+- **E, Explain and record:** the prediction failed, and we keep baseline v1 (`models/baseline.pkl`, `results/val/baseline.json`) for the freeze. This is recorded as evidence, as the error-tag guide asks.
+- **What would change this decision:** more out-of-scope training data from a source other than the test sets; or field sample B showing out-of-scope messages are common in this bank's inbox.
+- **Also noted for the README limitations:** the fraud rule sends 52 validation messages to a person that the baseline would otherwise auto-route (50 correctly). At Rs 12 each that costs about Rs 376 per 1,000; it keeps 2 fraud messages out of wrong queues (Rs 4,080). The rule pays for itself.

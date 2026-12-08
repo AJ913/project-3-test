@@ -103,7 +103,7 @@ A message is normalised the same way the client's scorer does, turned into a TF-
 | Operating point for the neural model: 0.92 + fraud 0.05 | 0.50 (41 of 100 out of scope); 0.85 (1 fraud missed); 0.90 (11 of 100 out of scope); 0.95 (68.9% auto) | DEC-007 |
 | Keep both embedding layers (library and our own) | Identical numbers on validation and field A, so neither replaces the other | DEC-009 |
 | Baseline stays the ship candidate | Neural: Rs 3,416 vs Rs 2,729 on validation; 4 of 90 fraud missed on field sample A vs 0 | DEC-008 |
-| The one change from the error sheet | | Stage 4 |
+| The one change from the error sheet: weight out-of-scope training 5x | Predicted 4 to at most 2 out of scope; got 4 (unchanged), Rs 2,746 vs Rs 2,729; v1 kept | DEC-010 |
 
 **Stopping rule for the neural model** (written in `src/settings.py` before training): keep the weights of the epoch with the lowest validation loss, and stop when validation loss has not improved for 5 epochs in a row, or at 60 epochs. Validation loss was lowest (0.629) at epoch 11, rose for the next 5 epochs, so training stopped at epoch 16 and epoch 11 was kept (`results/neural_loss.csv`, `results/neural_loss.png`).
 
@@ -130,6 +130,7 @@ On field sample A both models auto-route less than half as often as on validatio
 
 - Training data is UK/EU banking language: 0 mentions of UPI, rupee, KYC, Aadhaar, NEFT or IMPS, and no Hinglish (`results/audit.txt`).
 - Out-of-scope training uses only 100 CLINC150 messages; general questions phrased like "where does X come from" are still routed to ACCOUNT (`docs/ERROR_SHEET.csv`).
+- The one change (DEC-010, out-of-scope weighting) did not reduce out-of-scope auto-routing; general questions that share words with banking intents still need more varied training data.
 - The fraud rule sends more messages to a person; on validation it costs about 3 points of automation compared with no rule at the same threshold (`results/val/baseline_sweep.csv`).
 - The neural model is overconfident: on field sample A it left 4 fraud messages in ACCOUNT or CARDS at 0.96 or higher confidence, so a confidence threshold cannot catch them (`results/field/a_neural.json`).
 - The 50-message label read has one reader so far (`docs/label_read.csv`).
