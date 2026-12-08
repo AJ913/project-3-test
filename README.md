@@ -1,12 +1,31 @@
-# <Product name>: support inbox triage for an Indian digital bank
+# InboxGuard: support inbox triage for an Indian digital bank
 
-<One paragraph, three sentences at most. Who uses this, what it decides for every message, and what it saves the bank, in the client's money. Write it last, when you have the numbers.>
+InboxGuard reads every message that reaches the bank's support inbox and either routes it to one of seven queues or hands it to a person, with a confidence. On validation, the TF-IDF baseline auto-routes 80.8% of messages, leaves no fraud message in a wrong queue, and costs Rs 2,729 per 1,000 messages, against Rs 12,000 when a person reads every message and Rs 63,877 for the bank's current keyword router (`results/val/*.json`).
 
 Build 3, Cohort 2, IIT Gandhinagar PG Diploma in AI-ML and Agentic AI Engineering. The client and every business figure are invented for teaching. Freshworks and Freshdesk are named to make the scenario concrete; Freshworks did not supply this project or its data.
 
+## Status
+
+| Stage | Gate | State |
+|---|---|---|
+| 1 Frame | Mon 7 Dec | Done (committed Tue 8 Dec): PRD, data audit, leak-free split, keyword router scored |
+| 2 Baseline | Tue 8 Dec | Done: baseline scored, operating point chosen (DEC-004), trade-off chart, error sheet started |
+| 3 Neural | Wed 9 Dec | To do |
+| 4 Freeze | Thu 10 Dec | To do |
+
+## Results on validation (not the verdict)
+
+Validation is `data/splits/val.csv`: 1,495 Banking77 messages and 100 out-of-scope messages, 119 of them fraud. The client's limits are scaled to this size by `client/accept.py`. Numbers copied from the JSON files named in the last column.
+
+| System | Fraud missed (of 119), limit 1 | Out-of-scope auto-routed (of 100), limit 10 | Misroutes among auto-routed, limit 3% | Auto-routed, at least 70% | Cost per 1,000, below Rs 12,000 | File |
+|---|---|---|---|---|---|---|
+| Keyword router (the client's) | 43 FAIL | 2 PASS | 23.0% FAIL | 73.2% PASS | Rs 63,877 FAIL | `results/val/keyword.json` |
+| TF-IDF plus logistic regression | 0 PASS | 4 PASS | 1.3% PASS | 80.8% PASS | Rs 2,729 PASS | `results/val/baseline.json` |
+| PyTorch model | | | | | | Stage 3 |
+
 ## Verdict on the frozen test
 
-Frozen-test runs at tag `<v1-freeze>`, commit `<hash>`, written by `client/accept.py test`. Copy the numbers from `results/final/*.json`; never type them from memory.
+Frozen-test runs at tag `v1-freeze`, written by `client/accept.py test`. No frozen-test run has been made yet; they happen once per system on Thu 10 Dec.
 
 | System | Fraud missed (of 240), limit 4 | Out-of-scope auto-routed (of 300), limit 30 | Misroutes among auto-routed, limit 3% | Auto-routed, at least 70% | Cost per 1,000, below Rs 12,000 | Verdict |
 |---|---|---|---|---|---|---|
@@ -14,57 +33,84 @@ Frozen-test runs at tag `<v1-freeze>`, commit `<hash>`, written by `client/accep
 | TF-IDF plus logistic regression | | | | | | |
 | PyTorch model | | | | | | |
 
-<One sentence: which system you recommend the bank ships, and the single number that decides it.>
-
 ## How to run it
 
 ```
-bash setup.sh                     # CPU-only PyTorch and the libraries
-python client/build_data.py       # downloads and checks the data; builds the frozen test
-<command>                         # route one message with the saved model, no training (Stage 4)
-bash run_baseline.sh              # reproduce the split, keyword router and baseline results on validation
-python src/chart.py baseline      # regenerate results/baseline_tradeoff.png from saved results
+bash setup.sh                     # CPU-only PyTorch and the libraries (a few minutes)
+python client/build_data.py       # downloads and checks the data; builds the frozen test (under a minute)
+bash run_baseline.sh              # rebuilds the split, scores the keyword router, trains and scores the baseline (about 1 minute)
+python src/chart.py baseline      # regenerates results/baseline_tradeoff.png from saved results (seconds)
+python src/keyword_router.py --text "I lost my card"     # route one message with the client's keyword router
 ```
 
-<State how long each command takes on a 2-core Codespace. A stranger should be able to clone and run this in under five minutes.>
+A one-message predict command using the saved model (`src/predict.py`) arrives at Stage 4. All settings that change results live in `src/settings.py` and `config/operating_point.json`; the seed is 42.
 
 ## Architecture
 
-<Replace this paragraph with your own diagram, as an image in `docs/` or a Mermaid block: every component from an incoming message to a queue or a person, the saved models, the settings file and the scorer. Then explain in two or three sentences how a message flows through it.>
+```mermaid
+flowchart LR
+  M[Message] --> N[Normalise text<br/>src/text.py]
+  N --> G0{Empty or no known word?}
+  G0 -- yes --> H[HUMAN]
+  G0 -- no --> V[TF-IDF words + word pairs]
+  V --> LR[Logistic regression<br/>77 intents + out of scope<br/>models/baseline.pkl]
+  LR --> S[Sum intent probabilities<br/>into 7 queues]
+  S --> D{Operating point<br/>config/operating_point.json}
+  D -- out of scope on top --> H
+  D -- FRAUD on top, p >= 0.50 --> F[FRAUD queue]
+  D -- other queue on top but FRAUD p >= 0.05 --> H
+  D -- top queue p >= 0.50 --> Q[That queue]
+  D -- below 0.50 --> H
+  Q & F & H --> A[client/accept.py scores the predictions file]
+```
+
+A message is normalised the same way the client's scorer does, turned into a TF-IDF vector and scored by logistic regression over the 77 Banking77 intents plus an out-of-scope class. Intent probabilities are summed into the bank's seven queues, and the operating point decides between a queue and a person; any doubt about fraud goes to a person, never to another queue.
 
 ## Decisions that shaped the system
 
 | Decision | Alternatives eliminated, with numbers | Entry |
 |---|---|---|
-| <operating point for the baseline> | | `docs/DECISIONS.md` DEC-00n |
-| <operating point for the neural model> | | |
-| <the one change from the error sheet> | | |
+| Split grouped by text, stratified by intent, 15% validation, seed 42 | 10% (scaled fraud limit too coarse, 3 to 4 rows for the smallest intent); 20% (less training data for small fraud intents); unstratified (small intents can get 0 rows) | `docs/DECISIONS.md` DEC-001 |
+| Drop 26 training rows also present in held-out sets | Keep and report (0.8% of the frozen test would measure memory) | DEC-002 |
+| Keyword router is the reference only | Ship as is: Rs 63,877 per 1,000, 43 of 119 fraud missed | DEC-003 |
+| Baseline operating point: threshold 0.50, fraud rule 0.05 | No fraud rule at 0.70 (72.6% auto, Rs 3,488); lowest cost 0.20/0.55 (Rs 2,513 but fragile on fraud); most automation 0.30 (13 of 100 out of scope, fails) | DEC-004 |
+| Baseline model: 77 intents + out of scope, words and word pairs | Train on 7 queues (2 fraud missed, Rs 5,076); no out-of-scope training (Rs 2,739); single words (7 of 100 out of scope) | DEC-005 |
+| Operating point for the neural model | | Stage 3 |
+| The one change from the error sheet | | Stage 4 |
 
-**Stopping rule for the neural model:** <the rule, and the epoch where it stopped>.
+**Stopping rule for the neural model:** <the rule, and the epoch where it stopped> (Stage 3).
 
 ## Field samples
 
 | Sample | What it is | Result | Evidence |
 |---|---|---|---|
-| A | 360 banking and card messages written for another dataset | | `results/field/` |
-| B | <n> messages written by people outside the team; labeller agreement <x>% (kappa <y>) | | `results/field/` |
+| A | 360 banking and card messages written for CLINC150 | Keyword router: 26 of 90 fraud missed, Rs 151,078 per 1,000. Baseline: 0 of 90 fraud missed, but only 36.7% auto-routed and 7.6% misroutes, Rs 8,711 per 1,000 | `results/field/a_keyword.json`, `results/field/a_baseline.json` |
+| B | 40 messages written by people outside the team; collection started (`docs/FIELD_B_COLLECTION.md`) | Stage 3 | `results/field/` |
 
-<Two sentences: what the field samples say about the client's third claim.>
+On field sample A the baseline stays safe on fraud but auto-routes less than half as often as on validation, because CLINC150 writers word their requests differently from Banking77. That is early evidence against the client's third claim, "our customers write the same way as the messages in your data"; field sample B tests it with Indian wording.
+
+## The client's three claims
+
+| Claim | Answer so far | Evidence |
+|---|---|---|
+| 1. About one message in five lands in the wrong queue | Roughly right: the keyword router sends 23.0% of what it auto-routes, 16.9% of all messages, to a wrong queue | `results/val/keyword.json`, DEC-003 |
+| 2. A vendor's 93% on 77 intents; can you beat it? | Open. A single accuracy figure hides the cost that matters (fraud in the wrong queue); our 50-message read suggests label noise of 2% to 14% at intent level | `docs/DATA_AUDIT.md` section 6 |
+| 3. Customers write the same way as the data | Doubtful: field sample A auto-routes 36.7% against 80.8% on validation; Banking77 has 0 mentions of UPI, rupee or KYC | `results/field/a_baseline.json`, `docs/DATA_AUDIT.md` section 7 |
 
 ## Known limitations
 
-- <Each limitation in one line, with the evidence or the reason you could not test it.>
+- Training data is UK/EU banking language: 0 mentions of UPI, rupee, KYC, Aadhaar, NEFT or IMPS, and no Hinglish (`results/audit.txt`).
+- Out-of-scope training uses only 100 CLINC150 messages; general questions phrased like "where does X come from" are still routed to ACCOUNT (`docs/ERROR_SHEET.csv`).
+- The fraud rule sends more messages to a person; on validation it costs about 3 points of automation compared with no rule at the same threshold (`results/val/baseline_sweep.csv`).
+- The 50-message label read has one reader so far (`docs/label_read.csv`).
 
 ## Team and roles
 
 | Member | GitHub | Role | Main video chapter |
 |---|---|---|---|
-| | | Data and Evaluation Owner | |
-| | | Baseline and Operating-Point Owner | |
-| | | Neural Model Owner | |
-| | | Product and Field Owner | |
+| Adi | AJ913 | Data and Evaluation, Baseline and Operating-Point, Neural Model, Product and Field | |
 
-Who did what, with pull request numbers: `docs/CONTRIBUTIONS.md`.
+Who did what: `docs/CONTRIBUTIONS.md`.
 
 ## Videos
 
@@ -74,7 +120,7 @@ Top-up video, `video/topup.mp4`, <length>. Changes shown, each with its commits:
 
 ## How we used AI
 
-<Three or four sentences: which tools, for what, what you rejected, and where the chats are kept (`ai/`).>
+<Three or four sentences: which tools, for what, what you rejected.>
 
 ## Data sources and licences
 
