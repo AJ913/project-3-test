@@ -25,6 +25,7 @@ from text import norm
 UNK = "<unk>"
 MODEL_PATH = MODELS / "neural_v1.pt"
 VOCAB_PATH = MODELS / "neural_v1_vocab.json"
+LOSS_PATH = RESULTS / "neural_loss.csv"
 
 
 def tokens(text):
@@ -119,7 +120,7 @@ def train(cfg=NEURAL):
                 break
 
     RESULTS.mkdir(exist_ok=True)
-    with open(RESULTS / "neural_loss.csv", "w", newline="", encoding="utf-8") as f:
+    with open(LOSS_PATH, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["epoch", "train_loss", "val_loss", "best"])
         for e, a, b in log:

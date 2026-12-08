@@ -46,6 +46,11 @@
       "threshold": 0.5,
       "fraud_threshold": 0.05,
       "fraud_route_threshold": 0.5
+    },
+    "neural_own_v1": {
+      "threshold": 0.92,
+      "fraud_threshold": 0.05,
+      "fraud_route_threshold": 0.92
     }
   }
 }
