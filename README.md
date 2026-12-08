@@ -46,9 +46,10 @@ python src/loss_chart.py          # redraws results/neural_loss.png from results
 bash score_field_b.sh             # once data/field_b.csv exists: agreement, leak check and all three systems scored
 python src/chart.py baseline      # regenerates results/baseline_tradeoff.png from saved results (seconds)
 python src/keyword_router.py --text "I lost my card"     # route one message with the client's keyword router
+python -m pytest -q               # guardrail, contract and reproducibility tests
 ```
 
-A one-message predict command using the saved model (`src/predict.py`) arrives at Stage 4. All settings that change results live in `src/settings.py` and `config/operating_point.json`; the seed is 42.
+`src/predict.py` routes one message with the saved baseline (or `--model neural`) and prints the queue or HUMAN, the confidence and the reason; `--json` gives machine-readable output. Empty or nonsense input goes to HUMAN. `python -m pytest -q` runs 30 guardrail and reproducibility tests (about 6 seconds). All settings that change results live in `src/settings.py` and `config/operating_point.json`; the seed is 42.
 
 ## Figures
 
