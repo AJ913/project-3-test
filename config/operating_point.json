@@ -1,0 +1,10 @@
+{
+  "chosen": "baseline_v1",
+  "note": "Chosen on validation only (data/splits/val.csv). See docs/DECISIONS.md DEC-004. A threshold belongs to the model that produced it.",
+  "points": {
+    "baseline_v1": {"threshold": 0.50, "fraud_threshold": 0.05, "fraud_route_threshold": 0.50},
+    "baseline_no_fraud_rule_t070": {"threshold": 0.70, "fraud_threshold": 1.01, "fraud_route_threshold": 0.70},
+    "baseline_min_cost_f020_t055": {"threshold": 0.55, "fraud_threshold": 0.20, "fraud_route_threshold": 0.55},
+    "baseline_max_auto_f005_t030": {"threshold": 0.30, "fraud_threshold": 0.05, "fraud_route_threshold": 0.30}
+  }
+}
