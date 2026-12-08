@@ -16,6 +16,7 @@ Write each decision on the day you take it, with the numbers that decided it. Ea
 | DEC-008 | Tue 8 Dec | The baseline stays the ship candidate over the neural model | Adi | <reviewer> |
 | DEC-009 | Tue 8 Dec | Keep both embedding layers: nn.EmbeddingBag and our own, in separate files | Adi | <reviewer> |
 | DEC-010 | Tue 8 Dec | The one change from the error sheet: weight out-of-scope training 5x. It did not help; keep v1 | Adi | <reviewer> |
+| DEC-011 | Wed 9 Dec | Do not remove stopwords: it costs money and leaks fraud on field sample A | Adi | <reviewer> |
 
 ### DEC-001 Fix the validation split before any model
 
@@ -145,3 +146,21 @@ Write each decision on the day you take it, with the numbers that decided it. Ea
 - **E, Explain and record:** the prediction failed, and we keep baseline v1 (`models/baseline.pkl`, `results/val/baseline.json`) for the freeze. This is recorded as evidence, as the error-tag guide asks.
 - **What would change this decision:** more out-of-scope training data from a source other than the test sets; or field sample B showing out-of-scope messages are common in this bank's inbox.
 - **Also noted for the README limitations:** the fraud rule sends 52 validation messages to a person that the baseline would otherwise auto-route (50 correctly). At Rs 12 each that costs about Rs 376 per 1,000; it keeps 2 fraud messages out of wrong queues (Rs 4,080). The rule pays for itself.
+
+### DEC-011 Do not remove stopwords
+
+- **Date and owner:** Wed 9 Dec 2026, Adi. **Reviewed by:** <name>, in pull request <#n>.
+- **P, Partition:** `data/splits/val.csv`; field sample A as the check where we did not tune.
+- **R, Reference first:** baseline v1, no stopword removal: Rs 2,729, fraud missed 0 of 119, misroutes 1.3% (`results/val/baseline.json`); field A fraud missed 0 of 90 (`results/field/a_baseline.json`).
+- **O, One change:** remove stopwords before TF-IDF (`src/stopwords.py`), everything else equal, same operating point. Two lists: **full**, scikit-learn's 318-word English list, which deletes "not", "no", "never"; and **safe**, the same list keeping negations and "i", "me", "my". Example: "There is a payment on my card that I did not make" becomes "payment card did make" (full) or "payment my card i did not make" (safe).
+- **Results:**
+
+| Variant | Val fraud missed | Val misroutes | Val cost per 1,000 | Field A fraud missed (of 90) | Field A cost per 1,000 | Files |
+|---|---|---|---|---|---|---|
+| No stopword removal (v1) | 0 | 1.3% | Rs 2,729 | 0 | Rs 8,711 | `results/val/baseline.json`, `results/field/a_baseline.json` |
+| Full list | **1** | 1.9% | Rs 4,241 | **6** | Rs 42,222 | `results/val/baseline_stop_full.json`, `results/field/a_baseline_stop_full.json` |
+| Safe list | 0 | 2.3% | Rs 3,039 | **4** | Rs 31,889 | `results/val/baseline_stop_safe.json`, `results/field/a_baseline_stop_safe.json` |
+
+- **Why:** the full list deletes the negation that makes "I did not make this" a fraud message. Even the safe list removes short words ("on", "it", "this", "how", "where") that TF-IDF's word pairs use ("on my", "how do"); without them, field A messages lose context and the model guesses more confidently and more wrongly. TF-IDF already gives words found everywhere a near-zero weight, so removing them gains nothing.
+- **E, Explain and record:** keep every word. Stopword removal is kept in `src/stopwords.py` as a documented, reproducible alternative, not used by any shipped model.
+- **What would change this decision:** none expected; a list built from this data (for example words with near-zero TF-IDF weight in every class) would be a new entry.
