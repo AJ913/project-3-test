@@ -39,6 +39,7 @@ Frozen-test runs at tag `v1-freeze`, written by `client/accept.py test`. No froz
 ```
 bash setup.sh                     # CPU-only PyTorch and the libraries (a few minutes)
 python client/build_data.py       # downloads and checks the data; builds the frozen test (under a minute)
+python src/predict.py "There is a payment on my card I did not make"   # route one message with the saved model, no training
 bash run_baseline.sh              # rebuilds the split, scores the keyword router, trains and scores the baseline (about 1 minute)
 bash run_neural_own.sh            # same model with our own hand-written embedding layer (src/neural_own.py)
 bash run_neural.sh                # trains the neural model, redraws its loss curve and trade-off chart, scores it (about 30 seconds)
