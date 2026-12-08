@@ -17,3 +17,4 @@ __pycache__/
 snapshot.md
 models/ablate_*.pkl
 models/baseline_v2.pkl
+models/baseline_stop_*.pkl
