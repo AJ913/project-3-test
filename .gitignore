@@ -16,3 +16,4 @@ __pycache__/
 # Evidence bundle from tools/snapshot.py: regenerate it, do not commit it
 snapshot.md
 models/ablate_*.pkl
+models/baseline_v2.pkl

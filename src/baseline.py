@@ -3,6 +3,7 @@
     python src/baseline.py train                 # fit on data/splits/train.csv, save models/baseline.pkl
     python src/baseline.py probs IN.csv OUT.csv  # queue probabilities for any file with id,text
     python src/baseline.py predict IN.csv OUT.csv [--op NAME]  # id,queue,confidence at an operating point
+    add --v2 to any command for the one change (DEC-010), saved as models/baseline_v2.pkl
 
 The model scores the 77 intents (plus OUT_OF_SCOPE when oos_train is used);
 a queue's probability is the sum over its intents. The operating point
@@ -18,7 +19,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 
-from settings import BASELINE, CLIENT, DATA, MODELS, OPERATING_POINT, SEED, SPLITS
+from settings import BASELINE, BASELINE_V2, CLIENT, DATA, MODELS, OPERATING_POINT, SEED, SPLITS
 from text import norm
 
 QUEUES = ["FRAUD", "CARDS", "CHARGES", "TRANSFERS", "TOPUPS", "ACCOUNT", "CASH"]
@@ -42,7 +43,9 @@ def train(cfg=BASELINE, out=MODELS / "baseline.pkl"):
         TfidfVectorizer(ngram_range=cfg["ngram_range"], min_df=cfg["min_df"], sublinear_tf=cfg["sublinear_tf"]),
         LogisticRegression(C=cfg["C"], max_iter=cfg["max_iter"], random_state=SEED),
     )
-    model.fit(texts, labels)
+    oos_label = "out_of_scope" if cfg["target"] == "intent" else OOS
+    weights = [cfg.get("oos_weight", 1.0) if l == oos_label else 1.0 for l in labels]
+    model.fit(texts, labels, logisticregression__sample_weight=weights)
     imap = {r["intent"]: r["queue"] for r in read(CLIENT / "intent_to_queue.csv")}
     imap["out_of_scope"] = OOS
     bundle = {"model": model, "intent_to_queue": imap, "config": cfg}
@@ -127,13 +130,15 @@ def main():
     ap.add_argument("src", nargs="?")
     ap.add_argument("dst", nargs="?")
     ap.add_argument("--op", help="operating point name in config/operating_point.json")
+    ap.add_argument("--v2", action="store_true", help="the one change (DEC-010): models/baseline_v2.pkl")
     a = ap.parse_args()
+    path = MODELS / ("baseline_v2.pkl" if a.v2 else "baseline.pkl")
     if a.cmd == "train":
-        train()
+        train(BASELINE_V2 if a.v2 else BASELINE, path)
     elif a.cmd == "probs":
-        write_probs(a.src, a.dst, load())
+        write_probs(a.src, a.dst, load(path))
     else:
-        write_predictions(a.src, a.dst, load(), load_op(a.op))
+        write_predictions(a.src, a.dst, load(path), load_op(a.op))
 
 
 if __name__ == "__main__":

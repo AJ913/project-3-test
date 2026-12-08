@@ -21,7 +21,10 @@ BASELINE = {
     "max_iter": 2000,
     "target": "intent",        # train on the 77 intents, sum probabilities by queue
     "use_oos_train": True,     # add data/oos_train.csv as an OUT_OF_SCOPE class
+    "oos_weight": 1.0,         # weight of each out-of-scope training message
 }
+# The one change from the error sheet (DEC-010): out-of-scope messages weigh 5 times as much.
+BASELINE_V2 = {**BASELINE, "oos_weight": 5.0}
 MODELS = ROOT / "models"
 OPERATING_POINT = ROOT / "config" / "operating_point.json"
 
