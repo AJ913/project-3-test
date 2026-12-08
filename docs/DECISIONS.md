@@ -14,6 +14,7 @@ Write each decision on the day you take it, with the numbers that decided it. Ea
 | DEC-006 | Tue 8 Dec | Neural model and stopping rule: mean of embeddings, patience 5, kept epoch 11 | Adi | <reviewer> |
 | DEC-007 | Tue 8 Dec | Neural operating point: threshold 0.92 plus the fraud rule at 0.05 | Adi | <reviewer> |
 | DEC-008 | Tue 8 Dec | The baseline stays the ship candidate over the neural model | Adi | <reviewer> |
+| DEC-009 | Tue 8 Dec | Keep both embedding layers: nn.EmbeddingBag and our own, in separate files | Adi | <reviewer> |
 
 ### DEC-001 Fix the validation split before any model
 
@@ -121,3 +122,12 @@ Write each decision on the day you take it, with the numbers that decided it. Ea
 - **V, Verified where we did not tune, field sample A:** baseline 0 of 90 fraud missed, 36.7% auto-routed, Rs 8,711 (`results/field/a_baseline.json`); neural **4 of 90 fraud missed**, 37.2% auto-routed, Rs 30,867 (`results/field/a_neural.json`). The neural model sent "please stop my account" and "i want my account locked out" to ACCOUNT at 0.98 to 1.00 confidence, and "how to report a lost card" twice to CARDS at 0.96. Its confidence is high even when it is wrong, so the fraud rule never fires.
 - **E, Explain and record:** the baseline is cheaper by Rs 687 per 1,000 on validation, auto-routes 6.1 points more, auto-routes half as many out-of-scope messages, and is the only one of the two that kept every fraud message safe on field sample A. It stays the ship candidate. The neural model is still frozen and tested at Stage 4 as the brief requires.
 - **What would change this decision:** field sample B showing the baseline missing fraud that the neural model catches.
+
+### DEC-009 Keep both embedding layers: nn.EmbeddingBag and our own hand-written one
+
+- **Date and owner:** Tue 8 Dec 2026, Adi. **Reviewed by:** <name>, in pull request <#n>.
+- **O, One change:** `src/neural_own.py` replaces `nn.EmbeddingBag(V, 64, mode="mean")` with `OwnMeanEmbedding`: a learned table `nn.Parameter(torch.randn(V, 64))`, a row lookup per word, and the mean per message built with `index_add`. Everything else (vocabulary, seed, optimiser, stopping rule, decision rule) is shared with `src/neural.py`, which is unchanged.
+- **Check:** on the same weights and input the two layers give the same output (`torch.allclose` is true).
+- **Result:** identical training run, best validation loss 0.629 at epoch 11, stopped at 16 (`results/neural_own_loss.csv`); the 176-point sweep is identical, so the same operating point 0.92 + fraud 0.05 is chosen; validation Rs 3,416, fraud missed 0 of 119, out of scope 8 of 100 (`results/val/neural_own.json`); field sample A 4 of 90 fraud missed (`results/field/a_neural_own.json`).
+- **E, Explain and record:** both are kept: `neural` (library layer) is the official neural system for the freeze; `neural_own` shows we can build the embedding ourselves and explain every line. Same numbers means DEC-007 and DEC-008 stand.
+- **What would change this decision:** none; a change to the layer (for example weighting words by TF-IDF instead of a plain mean) would be a new entry.

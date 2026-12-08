@@ -16,7 +16,7 @@ Marks are individual. Each member's marks rest on that member's own commits, rev
 |---|---|---|
 | Data and Evaluation Owner | `src/data.py`, the split, the leak check, the final frozen-test runs | What counts as a fair test |
 | Baseline and Operating-Point Owner | `src/baseline.py`, the trade-off chart | The threshold and any fraud rule |
-| Neural Model Owner | `src/neural.py`, the loss log and curve | The stopping rule and the model choice |
+| Neural Model Owner | `src/neural.py`, `src/neural_own.py`, `run_neural_own.sh`, the loss log and curve | The stopping rule and the model choice |
 | Product and Field Owner | `src/predict.py`, field sample B scoring, the cost chart, `docs/PRD.md` | Whether to ship, in the client's money |
 
 ## Members
@@ -26,9 +26,9 @@ Marks are individual. Each member's marks rest on that member's own commits, rev
 | Field | Entry |
 |---|---|
 | Role | Data and Evaluation Owner; Baseline and Operating-Point Owner; Neural Model Owner; Product and Field Owner |
-| Files I own | `src/settings.py`, `src/text.py`, `src/data.py`, `src/audit.py`, `src/keyword_router.py`, `src/baseline.py`, `src/sweep.py`, `src/chart.py`, `src/ablate.py`, `src/errors.py`, `config/operating_point.json`, `src/neural.py`, `src/loss_chart.py`, `run_neural.sh`, `score_field_b.sh`, `docs/PRD.md`, `docs/DATA_AUDIT.md`, `docs/DECISIONS.md`, `data/splits/` |
+| Files I own | `src/settings.py`, `src/text.py`, `src/data.py`, `src/audit.py`, `src/keyword_router.py`, `src/baseline.py`, `src/sweep.py`, `src/chart.py`, `src/ablate.py`, `src/errors.py`, `config/operating_point.json`, `src/neural.py`, `src/neural_own.py`, `run_neural_own.sh`, `src/loss_chart.py`, `run_neural.sh`, `score_field_b.sh`, `docs/PRD.md`, `docs/DATA_AUDIT.md`, `docs/DECISIONS.md`, `data/splits/` |
 | Pull requests I authored | <#n> |
 | Pull requests I reviewed | |
-| Decisions I own | DEC-001 to DEC-008 |
+| Decisions I own | DEC-001 to DEC-009 |
 | The one number I will defend, and its file | Keyword router leaves 43 of 119 validation fraud messages in a wrong queue, `results/val/keyword.json` |
 | My chapter in the main video (start time) | |

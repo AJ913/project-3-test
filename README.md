@@ -22,6 +22,7 @@ Validation is `data/splits/val.csv`: 1,495 Banking77 messages and 100 out-of-sco
 | Keyword router (the client's) | 43 FAIL | 2 PASS | 23.0% FAIL | 73.2% PASS | Rs 63,877 FAIL | `results/val/keyword.json` |
 | TF-IDF plus logistic regression | 0 PASS | 4 PASS | 1.3% PASS | 80.8% PASS | Rs 2,729 PASS | `results/val/baseline.json` |
 | PyTorch model (mean of embeddings) | 0 PASS | 8 PASS | 1.3% PASS | 74.7% PASS | Rs 3,416 PASS | `results/val/neural.json` |
+| PyTorch model, our own embedding layer | 0 PASS | 8 PASS | 1.3% PASS | 74.7% PASS | Rs 3,416 PASS | `results/val/neural_own.json` |
 
 ## Verdict on the frozen test
 
@@ -39,6 +40,7 @@ Frozen-test runs at tag `v1-freeze`, written by `client/accept.py test`. No froz
 bash setup.sh                     # CPU-only PyTorch and the libraries (a few minutes)
 python client/build_data.py       # downloads and checks the data; builds the frozen test (under a minute)
 bash run_baseline.sh              # rebuilds the split, scores the keyword router, trains and scores the baseline (about 1 minute)
+bash run_neural_own.sh            # same model with our own hand-written embedding layer (src/neural_own.py)
 bash run_neural.sh                # trains the neural model, redraws its loss curve and trade-off chart, scores it (about 30 seconds)
 python src/loss_chart.py          # redraws results/neural_loss.png from results/neural_loss.csv
 bash score_field_b.sh             # once data/field_b.csv exists: agreement, leak check and all three systems scored
@@ -80,6 +82,7 @@ A message is normalised the same way the client's scorer does, turned into a TF-
 | Baseline model: 77 intents + out of scope, words and word pairs | Train on 7 queues (2 fraud missed, Rs 5,076); no out-of-scope training (Rs 2,739); single words (7 of 100 out of scope) | DEC-005 |
 | Neural model: mean of embeddings, kept epoch 11 | LSTM and larger embeddings not tried, reasons given | DEC-006 |
 | Operating point for the neural model: 0.92 + fraud 0.05 | 0.50 (41 of 100 out of scope); 0.85 (1 fraud missed); 0.90 (11 of 100 out of scope); 0.95 (68.9% auto) | DEC-007 |
+| Keep both embedding layers (library and our own) | Identical numbers on validation and field A, so neither replaces the other | DEC-009 |
 | Baseline stays the ship candidate | Neural: Rs 3,416 vs Rs 2,729 on validation; 4 of 90 fraud missed on field sample A vs 0 | DEC-008 |
 | The one change from the error sheet | | Stage 4 |
 
