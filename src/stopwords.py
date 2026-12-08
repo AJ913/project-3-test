@@ -1,17 +1,15 @@
-"""Stopword removal: a separate experiment on the baseline (DEC-011). The main
-models in src/baseline.py and src/neural.py do NOT remove stopwords.
+"""Stopword removal: a separate experiment on the baseline (DEC-011, DEC-012). The
+main models in src/baseline.py and src/neural.py do NOT remove stopwords.
 
-    python src/stopwords.py            # trains two stopword variants, writes predictions on validation and field A
-    python src/stopwords.py --show     # prints both stopword lists
+    python src/stopwords.py            # trains the baseline without stopwords, writes predictions on validation and field A
+    python src/stopwords.py --show     # prints the stopword list and the words it never removes
 
-Two lists are compared:
-  full : scikit-learn's standard English list (318 words), which includes
-         negations such as not, no, never, nor, cannot.
-  safe : the same list minus every negation and the words "me", "my", "i",
-         because "I did not make this" is the core of a fraud message.
-Each variant is the chosen baseline (src/settings.py BASELINE) with stopwords
-removed before TF-IDF, scored at the same operating point (baseline_v1), so
-stopwords are the only change.
+Rule (DEC-012): the stopword list NEVER contains a negation or a word that carries
+a fraud or urgency signal. It is scikit-learn's English list minus every word in
+NEVER_REMOVE below, so "There is a payment I did not make" keeps "not", and
+"I don't recognise this" keeps its meaning. The variant is the chosen baseline
+(src/settings.py BASELINE) scored at the same operating point (baseline_v1), so
+stopword removal is the only change.
 """
 import argparse
 import csv
@@ -22,14 +20,15 @@ from baseline import decide, known_words, load_op, queue_probs, read, train
 from settings import BASELINE, DATA, MODELS, RESULTS, SPLITS
 from text import norm
 
+# Words that are never stopwords, whatever list they come from.
 NEGATIONS = {"not", "no", "never", "nor", "none", "nothing", "nobody", "nowhere", "neither",
              "cannot", "cant", "dont", "didnt", "doesnt", "isnt", "wasnt", "wont", "without"}
-KEEP = NEGATIONS | {"i", "me", "my", "myself"}
+PRONOUNS = {"i", "me", "my", "myself"}                        # "I did not make", "my card"
+SIGNALS = {"someone", "anyone", "somebody", "again", "already", "still", "yet"}  # "someone used my card", "still not arrived"
+NEVER_REMOVE = NEGATIONS | PRONOUNS | SIGNALS
 
-STOPWORDS = {
-    "full": sorted(ENGLISH_STOP_WORDS),
-    "safe": sorted(set(ENGLISH_STOP_WORDS) - KEEP),
-}
+STOPWORDS = {"safe": sorted(set(ENGLISH_STOP_WORDS) - NEVER_REMOVE)}
+assert not NEVER_REMOVE & set(STOPWORDS["safe"]), "a protected word slipped into the stopword list"
 
 
 def remove_stopwords(text, words):
@@ -80,10 +79,10 @@ def main():
     ap.add_argument("--show", action="store_true")
     a = ap.parse_args()
     if a.show:
-        for name, words in STOPWORDS.items():
-            print(f"{name} ({len(words)} words): {', '.join(words)}\n")
-        print("Example:", remove_stopwords("There is a payment on my card that I did not make", set(STOPWORDS['full'])),
-              "|", remove_stopwords("There is a payment on my card that I did not make", set(STOPWORDS['safe'])))
+        words = STOPWORDS["safe"]
+        print(f"Stopwords removed ({len(words)}): {', '.join(words)}\n")
+        print(f"Never removed ({len(NEVER_REMOVE)}): {', '.join(sorted(NEVER_REMOVE))}\n")
+        print("Example:", remove_stopwords("There is a payment on my card that I did not make", set(words)))
         return
     for name in STOPWORDS:
         run(name)

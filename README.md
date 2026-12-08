@@ -48,7 +48,7 @@ bash score_field_b.sh             # once data/field_b.csv exists: agreement, lea
 python src/chart.py baseline      # regenerates results/baseline_tradeoff.png from saved results (seconds)
 python src/keyword_router.py --text "I lost my card"     # route one message with the client's keyword router
 python -m pytest -q               # guardrail, contract and reproducibility tests
-python src/stopwords.py           # stopword-removal experiment (DEC-011); --show prints the lists
+python src/stopwords.py           # stopword-removal experiment (DEC-011, DEC-012); --show prints the list and the protected words
 ```
 
 `src/predict.py` routes one message with the saved baseline (or `--model neural`) and prints the queue or HUMAN, the confidence and the reason; `--json` gives machine-readable output. Empty or nonsense input goes to HUMAN. `python -m pytest -q` runs 30 guardrail and reproducibility tests (about 6 seconds). All settings that change results live in `src/settings.py` and `config/operating_point.json`; the seed is 42.
@@ -103,7 +103,7 @@ A message is normalised the same way the client's scorer does, turned into a TF-
 | Neural model: mean of embeddings, kept epoch 11 | LSTM and larger embeddings not tried, reasons given | DEC-006 |
 | Operating point for the neural model: 0.92 + fraud 0.05 | 0.50 (41 of 100 out of scope); 0.85 (1 fraud missed); 0.90 (11 of 100 out of scope); 0.95 (68.9% auto) | DEC-007 |
 | Keep both embedding layers (library and our own) | Identical numbers on validation and field A, so neither replaces the other | DEC-009 |
-| No stopword removal | Full list: 1 fraud missed on validation, 6 of 90 on field A, Rs 4,241; negation-safe list: 4 of 90 on field A, Rs 3,039 | DEC-011 |
+| No stopword removal; any stopword list keeps negations and fraud signal words | Removing stopwords (negations protected): Rs 2,919 vs Rs 2,729 on validation and 4 of 90 fraud missed on field A vs 0 | DEC-011, DEC-012 |
 | Baseline stays the ship candidate | Neural: Rs 3,416 vs Rs 2,729 on validation; 4 of 90 fraud missed on field sample A vs 0 | DEC-008 |
 | The one change from the error sheet: weight out-of-scope training 5x | Predicted 4 to at most 2 out of scope; got 4 (unchanged), Rs 2,746 vs Rs 2,729; v1 kept | DEC-010 |
 

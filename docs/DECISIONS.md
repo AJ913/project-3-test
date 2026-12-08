@@ -17,6 +17,7 @@ Write each decision on the day you take it, with the numbers that decided it. Ea
 | DEC-009 | Tue 8 Dec | Keep both embedding layers: nn.EmbeddingBag and our own, in separate files | Adi | <reviewer> |
 | DEC-010 | Tue 8 Dec | The one change from the error sheet: weight out-of-scope training 5x. It did not help; keep v1 | Adi | <reviewer> |
 | DEC-011 | Wed 9 Dec | Do not remove stopwords: it costs money and leaks fraud on field sample A | Adi | <reviewer> |
+| DEC-012 | Wed 9 Dec | A stopword list may never contain negations or fraud signal words; full list dropped | Adi | <reviewer> |
 
 ### DEC-001 Fix the validation split before any model
 
@@ -164,3 +165,12 @@ Write each decision on the day you take it, with the numbers that decided it. Ea
 - **Why:** the full list deletes the negation that makes "I did not make this" a fraud message. Even the safe list removes short words ("on", "it", "this", "how", "where") that TF-IDF's word pairs use ("on my", "how do"); without them, field A messages lose context and the model guesses more confidently and more wrongly. TF-IDF already gives words found everywhere a near-zero weight, so removing them gains nothing.
 - **E, Explain and record:** keep every word. Stopword removal is kept in `src/stopwords.py` as a documented, reproducible alternative, not used by any shipped model.
 - **What would change this decision:** none expected; a list built from this data (for example words with near-zero TF-IDF weight in every class) would be a new entry.
+
+### DEC-012 A stopword list may never contain negations or fraud signal words
+
+- **Date and owner:** Wed 9 Dec 2026, Adi. **Reviewed by:** <name>, in pull request <#n>.
+- **Decision:** any stopword list in this project is scikit-learn's English list minus 29 protected words (`NEVER_REMOVE` in `src/stopwords.py`): negations (not, no, never, nor, none, nothing, nobody, nowhere, neither, cannot, cant, dont, didnt, doesnt, isnt, wasnt, wont, without), pronouns (i, me, my, myself) and signal words (someone, anyone, somebody, again, already, still, yet). An `assert` in the file stops a protected word from ever entering the list. The full-list variant of DEC-011 is dropped and its result files removed from the repository; its numbers stay in DEC-011 as history.
+- **Why:** "There is a payment I did not make" must keep "not"; the bank's own fraud rules rely on "don't recognise" and "didn't make"; "someone used my card" and "still not arrived" carry the meaning of the message.
+- **Result with the protected list** (`results/val/baseline_stop_safe.json`, `results/field/a_baseline_stop_safe.json`): validation fraud missed 0 of 119, out of scope 3 of 100, misroutes 2.1%, auto-routed 81.3%, Rs 2,919 (Rs 190 more than no removal); field sample A fraud missed **4 of 90** (against 0 with no removal), Rs 31,478.
+- **E, Explain and record:** even with every negation protected, removing stopwords leaks fraud on other people's wording, so DEC-011 stands: the shipped models remove no words.
+- **Note:** the plan's entry for claim 2 (the vendor's 93%) becomes DEC-013.
