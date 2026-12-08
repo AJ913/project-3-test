@@ -24,3 +24,17 @@ BASELINE = {
 }
 MODELS = ROOT / "models"
 OPERATING_POINT = ROOT / "config" / "operating_point.json"
+
+# Stage 3 neural model: mean of word embeddings (DEC-006). Rule written before training:
+# keep the weights of the epoch with the lowest validation loss; stop when validation
+# loss has not improved for PATIENCE epochs in a row, or after MAX_EPOCHS.
+NEURAL = {
+    "embed_dim": 64,
+    "min_freq": 1,          # words seen at least this often in training enter the vocabulary
+    "batch_size": 64,
+    "lr": 0.005,
+    "weight_decay": 0.0,
+    "max_epochs": 60,
+    "patience": 5,
+    "use_oos_train": True,
+}
