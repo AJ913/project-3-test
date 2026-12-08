@@ -13,8 +13,8 @@ from baseline import OOS, QUEUES, decide
 from settings import RESULTS, SPLITS
 
 COST_MIS, COST_HUMAN, COST_FRAUD = 40, 12, 2000
-THRESHOLDS = [round(0.30 + 0.05 * i, 2) for i in range(14)]        # 0.30 to 0.95
-FRAUD_THRESHOLDS = [0.05, 0.10, 0.15, 0.20, 0.30, 1.01]            # 1.01 = no fraud rule
+THRESHOLDS = [round(0.30 + 0.05 * i, 2) for i in range(13)] + [0.91, 0.92, 0.93, 0.94, 0.95, 0.96, 0.97, 0.98, 0.99]   # 0.30 to 0.99
+FRAUD_THRESHOLDS = [0.01, 0.02, 0.05, 0.10, 0.15, 0.20, 0.30, 1.01]   # 1.01 = no fraud rule
 
 
 def read(path):
