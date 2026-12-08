@@ -21,9 +21,9 @@ Frozen-test runs at tag `<v1-freeze>`, commit `<hash>`, written by `client/accep
 ```
 bash setup.sh                     # CPU-only PyTorch and the libraries
 python client/build_data.py       # downloads and checks the data; builds the frozen test
-<command>                         # route one message with the saved model, no training
-<command>                         # reproduce every result file from scratch
-<command>                         # regenerate the threshold trade-off chart
+<command>                         # route one message with the saved model, no training (Stage 4)
+bash run_baseline.sh              # reproduce the split, keyword router and baseline results on validation
+python src/chart.py baseline      # regenerate results/baseline_tradeoff.png from saved results
 ```
 
 <State how long each command takes on a 2-core Codespace. A stranger should be able to clone and run this in under five minutes.>
