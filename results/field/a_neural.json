@@ -1,7 +1,7 @@
 {
   "gold": "data/field_a.csv",
   "pred": "results/field/a_neural.csv",
-  "commit": "d8b3103",
+  "commit": "3c0a6d2",
   "n": 360,
   "auto": 134,
   "mis": 10,

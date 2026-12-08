@@ -1,7 +1,7 @@
 {
   "gold": "data/field_a.csv",
   "pred": "results/field/a_baseline.csv",
-  "commit": "760e4bd",
+  "commit": "3c0a6d2",
   "n": 360,
   "auto": 132,
   "mis": 10,
