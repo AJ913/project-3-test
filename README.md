@@ -50,6 +50,23 @@ python src/keyword_router.py --text "I lost my card"     # route one message wit
 
 A one-message predict command using the saved model (`src/predict.py`) arrives at Stage 4. All settings that change results live in `src/settings.py` and `config/operating_point.json`; the seed is 42.
 
+## Figures
+
+All regenerated from committed result files by `python src/visualize.py` (about 10 seconds; writes `results/figures/`). The threshold charts are `python src/chart.py baseline|neural`; the loss curve is `python src/loss_chart.py`.
+
+| Figure | What it shows |
+|---|---|
+| ![](results/figures/systems_comparison.png) | The bank's five terms on validation for all three systems, each at its own operating point, with the client's limits |
+| ![](results/figures/cost_vs_threshold.png) | Cost per 1,000 messages against the threshold for the baseline and the neural model, with each chosen point |
+| ![](results/figures/field_a_vs_validation.png) | Field sample A against validation: automation halves, and the neural model starts missing fraud |
+| ![](results/figures/confusion_baseline.png) | Baseline confusion matrix on validation, including HUMAN |
+| ![](results/figures/confusion_neural.png) | Neural confusion matrix on validation |
+| ![](results/figures/embedding_map.png) | Our own learned word vectors (`src/neural_own.py`) projected to 2-d: cash, fraud and charges words form separate regions |
+| ![](results/figures/data_queue_mix.png) | Queue mix of training against the frozen test (labels only) |
+| ![](results/figures/data_intent_counts.png) | Training messages per intent, grouped by queue |
+| ![](results/baseline_tradeoff.png) | Baseline threshold trade-off, with and without the fraud rule |
+| ![](results/neural_tradeoff.png) | Neural threshold trade-off |
+
 ## Architecture
 
 ```mermaid
