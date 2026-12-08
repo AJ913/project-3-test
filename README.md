@@ -89,6 +89,21 @@ All regenerated from committed result files by `python src/visualize.py` (about 
 
 Both models are near-perfect on messages they have seen (baseline intent accuracy 99.9%) and about 11 points lower on validation, which is the expected overfitting gap; the neural model's early stopping keeps its gap smaller (9.1 points). The Fraud Safety Rate is 100% on both sets for both models: the fraud rule catches every fraud message the top queue gets wrong (fraud recall on validation is 89.9%). Intent accuracy on validation (88.6% baseline, 89.1% neural) is below the vendor's quoted 93%, yet both systems pass all five of the bank's terms, which is the bank's second claim in numbers: a single accuracy figure does not decide the bank's cost.
 
+## Latency
+
+Measured with `python src/latency.py` on 1,000 validation messages one at a time (after 20 warm-up calls), plus one batch of all 1,595 validation messages for throughput. Results are in `results/latency.json` and `results/latency.md`.
+
+| System | Load (s) | p50 per message (ms) | p95 (ms) | p99 (ms) | Throughput (messages/s, batch) |
+|---|---|---|---|---|---|
+| keyword | 0.00 | 0.01 | 0.02 | 0.04 | 104,006 |
+| baseline | 0.88 | 0.43 | 0.65 | 0.75 | 23,560 |
+| neural | 0.03 | 0.04 | 0.08 | 0.09 | 47,505 |
+| neural_own | 0.00 | 0.08 | 0.12 | 0.14 | 52,446 |
+
+Cold start of `python src/predict.py` (baseline, includes Python and library start-up): 1.1 s. Machine: Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39, 4 CPUs, torch threads 4.
+
+Every system answers one message in well under 1 ms, so routing speed is not a constraint for the support inbox. The neural models are about 5 to 10 times faster per message than the TF-IDF baseline. The only noticeable cost is the 1.1 s cold start of the command-line tool, which is paid once per process, not per message.
+
 ## Architecture
 
 ```mermaid
