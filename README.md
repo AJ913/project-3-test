@@ -72,6 +72,23 @@ All regenerated from committed result files by `python src/visualize.py` (about 
 | ![](results/baseline_tradeoff.png) | Baseline threshold trade-off, with and without the fraud rule |
 | ![](results/neural_tradeoff.png) | Neural threshold trade-off |
 
+## Training-set metrics and the generalisation gap
+
+`python src/train_metrics.py` (about 30 seconds) scores both shipped models on the training split and on validation with the same metrics: intent and queue accuracy, macro F1 over the 7 queues, fraud recall, the bank's terms via `client/accept.py`, and a new metric, the **Fraud Safety Rate**: the share of fraud messages that end in FRAUD or with a person, never in a wrong queue. The gap (train minus validation) shows how much each model memorises. Training numbers are only used to measure the gap, never to choose a setting. Files: `results/train_metrics.json`, `results/train_metrics.md`, `results/train/*`.
+
+| Metric | Baseline train | Baseline val | Gap (train - val) | Neural train | Neural val | Gap (train - val) |
+|---|---|---|---|---|---|---|
+| intent_accuracy | 99.9% | 88.6% | 11.3% | 98.1% | 89.1% | 9.1% |
+| queue_accuracy | 99.9% | 96.1% | 3.8% | 99.5% | 97.0% | 2.5% |
+| macro_f1_queues | 99.9% | 95.7% | 4.3% | 99.5% | 96.5% | 3.0% |
+| fraud_recall | 99.9% | 89.9% | 9.9% | 99.3% | 89.9% | 9.3% |
+| fraud_safety_rate | 100.0% | 100.0% | 0.0% | 100.0% | 100.0% | 0.0% |
+| auto_routed | 98.3% | 80.8% | 17.5% | 87.7% | 74.7% | 13.0% |
+| misroutes_among_auto | 0.0% | 1.3% | -1.3% | 0.0% | 1.3% | -1.2% |
+| cost_per_1000 | Rs 215 | Rs 2,729 | Rs -2,514 | Rs 1,490 | Rs 3,416 | Rs -1,926 |
+
+Both models are near-perfect on messages they have seen (baseline intent accuracy 99.9%) and about 11 points lower on validation, which is the expected overfitting gap; the neural model's early stopping keeps its gap smaller (9.1 points). The Fraud Safety Rate is 100% on both sets for both models: the fraud rule catches every fraud message the top queue gets wrong (fraud recall on validation is 89.9%). Intent accuracy on validation (88.6% baseline, 89.1% neural) is below the vendor's quoted 93%, yet both systems pass all five of the bank's terms, which is the bank's second claim in numbers: a single accuracy figure does not decide the bank's cost.
+
 ## Architecture
 
 ```mermaid
