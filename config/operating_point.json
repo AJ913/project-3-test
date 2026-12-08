@@ -1,10 +1,51 @@
 {
   "chosen": "baseline_v1",
-  "note": "Chosen on validation only (data/splits/val.csv). See docs/DECISIONS.md DEC-004. A threshold belongs to the model that produced it.",
+  "note": "Chosen on validation only (data/splits/val.csv), separately for each model. Baseline: DEC-004. Neural: DEC-006. A threshold belongs to the model that produced it.",
   "points": {
-    "baseline_v1": {"threshold": 0.50, "fraud_threshold": 0.05, "fraud_route_threshold": 0.50},
-    "baseline_no_fraud_rule_t070": {"threshold": 0.70, "fraud_threshold": 1.01, "fraud_route_threshold": 0.70},
-    "baseline_min_cost_f020_t055": {"threshold": 0.55, "fraud_threshold": 0.20, "fraud_route_threshold": 0.55},
-    "baseline_max_auto_f005_t030": {"threshold": 0.30, "fraud_threshold": 0.05, "fraud_route_threshold": 0.30}
+    "baseline_v1": {
+      "threshold": 0.5,
+      "fraud_threshold": 0.05,
+      "fraud_route_threshold": 0.5
+    },
+    "baseline_no_fraud_rule_t070": {
+      "threshold": 0.7,
+      "fraud_threshold": 1.01,
+      "fraud_route_threshold": 0.7
+    },
+    "baseline_min_cost_f020_t055": {
+      "threshold": 0.55,
+      "fraud_threshold": 0.2,
+      "fraud_route_threshold": 0.55
+    },
+    "baseline_max_auto_f005_t030": {
+      "threshold": 0.3,
+      "fraud_threshold": 0.05,
+      "fraud_route_threshold": 0.3
+    },
+    "neural_v1": {
+      "threshold": 0.92,
+      "fraud_threshold": 0.05,
+      "fraud_route_threshold": 0.92
+    },
+    "neural_t090": {
+      "threshold": 0.9,
+      "fraud_threshold": 0.05,
+      "fraud_route_threshold": 0.9
+    },
+    "neural_t095": {
+      "threshold": 0.95,
+      "fraud_threshold": 0.05,
+      "fraud_route_threshold": 0.95
+    },
+    "neural_t085": {
+      "threshold": 0.85,
+      "fraud_threshold": 0.05,
+      "fraud_route_threshold": 0.85
+    },
+    "neural_t050_like_baseline": {
+      "threshold": 0.5,
+      "fraud_threshold": 0.05,
+      "fraud_route_threshold": 0.5
+    }
   }
 }
