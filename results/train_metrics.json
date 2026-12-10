@@ -1,0 +1,82 @@
+{
+  "baseline": {
+    "train": {
+      "messages": 8482,
+      "banking_messages": 8482,
+      "intent_accuracy": 0.9988210327752889,
+      "queue_accuracy": 0.9994105163876444,
+      "macro_f1_queues": 0.9994972171357903,
+      "fraud_recall": 0.9985272459499264,
+      "fraud_safety_rate": 1.0,
+      "auto_routed": 0.9829049752416883,
+      "misroutes_among_auto": 0.00023989444644356483,
+      "cost_per_1000": 214.57,
+      "fraud_missed": 0,
+      "fraud_messages": 679
+    },
+    "val": {
+      "messages": 1595,
+      "banking_messages": 1495,
+      "intent_accuracy": 0.88561872909699,
+      "queue_accuracy": 0.9612040133779264,
+      "macro_f1_queues": 0.9568921684902266,
+      "fraud_recall": 0.8991596638655462,
+      "fraud_safety_rate": 1.0,
+      "auto_routed": 0.8081504702194358,
+      "misroutes_among_auto": 0.013188518231186967,
+      "cost_per_1000": 2728.53,
+      "fraud_missed": 0,
+      "fraud_messages": 119
+    },
+    "gap_train_minus_val": {
+      "intent_accuracy": 0.11320230367829887,
+      "queue_accuracy": 0.03820650300971806,
+      "macro_f1_queues": 0.04260504864556369,
+      "fraud_recall": 0.09936758208438012,
+      "fraud_safety_rate": 0.0,
+      "auto_routed": 0.17475450502225254,
+      "misroutes_among_auto": -0.012948623784743402,
+      "cost_per_1000": -2513.96
+    }
+  },
+  "neural": {
+    "train": {
+      "messages": 8482,
+      "banking_messages": 8482,
+      "intent_accuracy": 0.9814902145720349,
+      "queue_accuracy": 0.994812544211271,
+      "macro_f1_queues": 0.994802348809236,
+      "fraud_recall": 0.9926362297496318,
+      "fraud_safety_rate": 1.0,
+      "auto_routed": 0.8770337184626268,
+      "misroutes_among_auto": 0.00040328001075413364,
+      "cost_per_1000": 1489.74,
+      "fraud_missed": 0,
+      "fraud_messages": 679
+    },
+    "val": {
+      "messages": 1595,
+      "banking_messages": 1495,
+      "intent_accuracy": 0.8909698996655518,
+      "queue_accuracy": 0.9698996655518395,
+      "macro_f1_queues": 0.9649397987441424,
+      "fraud_recall": 0.8991596638655462,
+      "fraud_safety_rate": 1.0,
+      "auto_routed": 0.7467084639498432,
+      "misroutes_among_auto": 0.012594458438287154,
+      "cost_per_1000": 3415.67,
+      "fraud_missed": 0,
+      "fraud_messages": 119
+    },
+    "gap_train_minus_val": {
+      "intent_accuracy": 0.09052031490648305,
+      "queue_accuracy": 0.02491287865943148,
+      "macro_f1_queues": 0.02986255006509364,
+      "fraud_recall": 0.0934765658840856,
+      "fraud_safety_rate": 0.0,
+      "auto_routed": 0.13032525451278354,
+      "misroutes_among_auto": -0.01219117842753302,
+      "cost_per_1000": -1925.93
+    }
+  }
+}

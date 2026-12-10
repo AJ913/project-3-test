@@ -1,0 +1,22 @@
+{
+  "gold": "/home/user/build3/data/splits/train.csv",
+  "pred": "/home/user/build3/results/train/baseline_metrics_preds.csv",
+  "commit": "7311291",
+  "n": 8482,
+  "auto": 8337,
+  "mis": 2,
+  "fraud": 679,
+  "fraud_missed": 0,
+  "oos": 0,
+  "oos_auto": 0,
+  "humans": 145,
+  "cost": 214.57,
+  "terms": {
+    "Fraud messages auto-routed to a wrong queue": true,
+    "Out-of-scope messages auto-routed": null,
+    "Misroutes among auto-routed messages": true,
+    "Messages auto-routed": true,
+    "Cost per 1,000 messages": true
+  },
+  "all_terms_pass": true
+}

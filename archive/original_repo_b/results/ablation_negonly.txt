@@ -1,0 +1,3 @@
+keep_all                 test_acc 0.8978±0.0034  negation-msgs acc 0.8738±0.0081
+drop_all_but_negations   test_acc 0.8563±0.0015  negation-msgs acc 0.8411±0.0050
+drop_all                 test_acc 0.8540±0.0027  negation-msgs acc 0.8355±0.0031

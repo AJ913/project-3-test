@@ -1,0 +1,14 @@
+{
+ "tfidf_lr": {
+  "threshold": 0.64,
+  "val_meets_terms_by_my_scorer": true
+ },
+ "emb_keepstop": {
+  "threshold": 0.92,
+  "val_meets_terms_by_my_scorer": true
+ },
+ "emb_dropstop": {
+  "threshold": 0.9,
+  "val_meets_terms_by_my_scorer": true
+ }
+}

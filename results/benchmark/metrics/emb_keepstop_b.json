@@ -1,0 +1,307 @@
+{
+  "record": {
+    "model_name": "emb_keepstop_b",
+    "family": "neural",
+    "source": "Repo B src/neural.py (emb_keepstop)",
+    "accuracy": 0.8954545454545455,
+    "accuracy_std": 0.004545454545454511,
+    "macro_precision": 0.899170722252475,
+    "macro_precision_std": 0.004190783609064383,
+    "macro_recall": 0.8954545454545453,
+    "macro_recall_std": 0.004545454545454575,
+    "macro_f1": 0.89555290808617,
+    "macro_f1_std": 0.004554250050855574,
+    "weighted_precision": 0.8991707222524749,
+    "weighted_precision_std": 0.004190783609063975,
+    "weighted_recall": 0.8954545454545455,
+    "weighted_recall_std": 0.004545454545454511,
+    "weighted_f1": 0.8955529080861703,
+    "weighted_f1_std": 0.004554250050855702,
+    "val_macro_f1": 0.8953829865430083,
+    "val_macro_f1_std": 0.001530793514736381,
+    "train_macro_f1": 0.9881705385572412,
+    "training_time_seconds": 5.981377380666648,
+    "inference_latency_ms": 0.12292700000671175,
+    "inference_p95_ms": 0.19076199987466677,
+    "batch_throughput_per_s": 68300.7457462836,
+    "model_size_mb": 0.7526884078979492,
+    "generalization_gap": 0.09261763047107126,
+    "evaluation_samples": 3080,
+    "num_classes": 77,
+    "dataset_split": "train: repo A split (8,482) | val: 1,495 | test: official Banking77 test (3,080)",
+    "random_seed": [
+      42,
+      43,
+      44
+    ],
+    "n_runs": 3
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "training_time_seconds": 5.322857322000118,
+      "train": {
+        "accuracy": 0.9836123555765149,
+        "evaluation_samples": 8482,
+        "macro_precision": 0.9840995972296075,
+        "macro_recall": 0.9839515267602992,
+        "macro_f1": 0.9838928583186621,
+        "weighted_precision": 0.9838981929957862,
+        "weighted_recall": 0.9836123555765149,
+        "weighted_f1": 0.9836233611095302
+      },
+      "val": {
+        "accuracy": 0.8989966555183947,
+        "evaluation_samples": 1495,
+        "macro_precision": 0.9033528934801367,
+        "macro_recall": 0.8904094367269656,
+        "macro_f1": 0.8938464915389812,
+        "weighted_precision": 0.9024236497440578,
+        "weighted_recall": 0.8989966555183947,
+        "weighted_f1": 0.8983032098616108
+      },
+      "test": {
+        "accuracy": 0.8902597402597403,
+        "evaluation_samples": 3080,
+        "macro_precision": 0.8943593391823871,
+        "macro_recall": 0.8902597402597401,
+        "macro_f1": 0.8903493390923084,
+        "weighted_precision": 0.8943593391823874,
+        "weighted_recall": 0.8902597402597403,
+        "weighted_f1": 0.8903493390923085
+      },
+      "generalization_gap_macro_f1": 0.09354351922635373,
+      "info": {
+        "best_epoch": 21,
+        "epochs_ran": 26,
+        "best_val_loss": 0.4098009765148163,
+        "vocab_size": 1412
+      },
+      "hyperparameters": {
+        "arch": "BagClassifier",
+        "scheme": "b_keep",
+        "arch_kwargs": {
+          "embed_dim": 128,
+          "dropout": 0.3
+        },
+        "optimizer": "adam",
+        "lr": 0.003,
+        "weight_decay": 1e-06,
+        "batch_size": 64,
+        "max_epochs": 60,
+        "patience": 5,
+        "label_smoothing": 0.0,
+        "class_weights": false,
+        "grad_clip": null,
+        "seed": 42,
+        "vocab_size": 1412
+      }
+    },
+    {
+      "seed": 43,
+      "training_time_seconds": 5.744929385999967,
+      "train": {
+        "accuracy": 0.9895071917000707,
+        "evaluation_samples": 8482,
+        "macro_precision": 0.9899328089917704,
+        "macro_recall": 0.9901465969793001,
+        "macro_f1": 0.9899986882756537,
+        "weighted_precision": 0.9895932235093899,
+        "weighted_recall": 0.9895071917000707,
+        "weighted_f1": 0.9895072114700922
+      },
+      "val": {
+        "accuracy": 0.9003344481605351,
+        "evaluation_samples": 1495,
+        "macro_precision": 0.9089847254009519,
+        "macro_recall": 0.893902362752359,
+        "macro_f1": 0.8969080141397051,
+        "weighted_precision": 0.9060294493884323,
+        "weighted_recall": 0.9003344481605351,
+        "weighted_f1": 0.8998233640607631
+      },
+      "test": {
+        "accuracy": 0.8987012987012987,
+        "evaluation_samples": 3080,
+        "macro_precision": 0.9020243110666536,
+        "macro_recall": 0.8987012987012986,
+        "macro_f1": 0.8988129826561762,
+        "weighted_precision": 0.9020243110666533,
+        "weighted_recall": 0.8987012987012987,
+        "weighted_f1": 0.8988129826561765
+      },
+      "generalization_gap_macro_f1": 0.09118570561947759,
+      "info": {
+        "best_epoch": 25,
+        "epochs_ran": 30,
+        "best_val_loss": 0.4022974967956543,
+        "vocab_size": 1412
+      },
+      "hyperparameters": {
+        "arch": "BagClassifier",
+        "scheme": "b_keep",
+        "arch_kwargs": {
+          "embed_dim": 128,
+          "dropout": 0.3
+        },
+        "optimizer": "adam",
+        "lr": 0.003,
+        "weight_decay": 1e-06,
+        "batch_size": 64,
+        "max_epochs": 60,
+        "patience": 5,
+        "label_smoothing": 0.0,
+        "class_weights": false,
+        "grad_clip": null,
+        "seed": 43,
+        "vocab_size": 1412
+      }
+    },
+    {
+      "seed": 44,
+      "training_time_seconds": 6.876345433999859,
+      "train": {
+        "accuracy": 0.9903324687573686,
+        "evaluation_samples": 8482,
+        "macro_precision": 0.9904777391985236,
+        "macro_recall": 0.990855849073511,
+        "macro_f1": 0.990620069077408,
+        "weighted_precision": 0.990414437794051,
+        "weighted_recall": 0.9903324687573686,
+        "weighted_f1": 0.9903292216899148
+      },
+      "val": {
+        "accuracy": 0.8983277591973244,
+        "evaluation_samples": 1495,
+        "macro_precision": 0.9061625069277356,
+        "macro_recall": 0.892288906958231,
+        "macro_f1": 0.8953944539503385,
+        "weighted_precision": 0.9038674968165396,
+        "weighted_recall": 0.8983277591973244,
+        "weighted_f1": 0.8977530727236204
+      },
+      "test": {
+        "accuracy": 0.8974025974025974,
+        "evaluation_samples": 3080,
+        "macro_precision": 0.9011285165083843,
+        "macro_recall": 0.8974025974025973,
+        "macro_f1": 0.8974964025100255,
+        "weighted_precision": 0.9011285165083839,
+        "weighted_recall": 0.8974025974025974,
+        "weighted_f1": 0.8974964025100258
+      },
+      "generalization_gap_macro_f1": 0.09312366656738247,
+      "info": {
+        "best_epoch": 26,
+        "epochs_ran": 31,
+        "best_val_loss": 0.41070884466171265,
+        "vocab_size": 1412
+      },
+      "hyperparameters": {
+        "arch": "BagClassifier",
+        "scheme": "b_keep",
+        "arch_kwargs": {
+          "embed_dim": 128,
+          "dropout": 0.3
+        },
+        "optimizer": "adam",
+        "lr": 0.003,
+        "weight_decay": 1e-06,
+        "batch_size": 64,
+        "max_epochs": 60,
+        "patience": 5,
+        "label_smoothing": 0.0,
+        "class_weights": false,
+        "grad_clip": null,
+        "seed": 44,
+        "vocab_size": 1412
+      }
+    }
+  ],
+  "latency": {
+    "p50_ms": 0.12292700000671175,
+    "p95_ms": 0.19076199987466677,
+    "p99_ms": 0.23574409982984432,
+    "mean_ms": 0.1296350090017313,
+    "batch_throughput_per_s": 68300.7457462836,
+    "messages_timed": 1000
+  },
+  "top_confusions": [
+    {
+      "true": "why_verify_identity",
+      "predicted": "verify_my_identity",
+      "count": 7
+    },
+    {
+      "true": "fiat_currency_support",
+      "predicted": "exchange_via_app",
+      "count": 6
+    },
+    {
+      "true": "get_physical_card",
+      "predicted": "pin_blocked",
+      "count": 5
+    },
+    {
+      "true": "top_up_failed",
+      "predicted": "top_up_reverted",
+      "count": 5
+    },
+    {
+      "true": "top_up_reverted",
+      "predicted": "top_up_failed",
+      "count": 5
+    },
+    {
+      "true": "unable_to_verify_identity",
+      "predicted": "why_verify_identity",
+      "count": 4
+    },
+    {
+      "true": "balance_not_updated_after_bank_transfer",
+      "predicted": "pending_transfer",
+      "count": 4
+    },
+    {
+      "true": "fiat_currency_support",
+      "predicted": "supported_cards_and_currencies",
+      "count": 4
+    },
+    {
+      "true": "top_up_by_bank_transfer_charge",
+      "predicted": "top_up_by_card_charge",
+      "count": 4
+    },
+    {
+      "true": "card_payment_not_recognised",
+      "predicted": "compromised_card",
+      "count": 4
+    },
+    {
+      "true": "unable_to_verify_identity",
+      "predicted": "verify_my_identity",
+      "count": 4
+    },
+    {
+      "true": "verify_my_identity",
+      "predicted": "why_verify_identity",
+      "count": 4
+    },
+    {
+      "true": "balance_not_updated_after_bank_transfer",
+      "predicted": "transfer_not_received_by_recipient",
+      "count": 4
+    },
+    {
+      "true": "extra_charge_on_statement",
+      "predicted": "card_payment_fee_charged",
+      "count": 3
+    },
+    {
+      "true": "why_verify_identity",
+      "predicted": "unable_to_verify_identity",
+      "count": 3
+    }
+  ],
+  "checkpoint": "artifacts/checkpoints/emb_keepstop_b"
+}

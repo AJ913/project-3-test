@@ -1,0 +1,9 @@
+
+Leak check: 8482 training rows, 1595 validation rows (text compared after lower-casing and removing punctuation)
+-------------------------------------------------------------------------------------------------
+Validation rows whose text also appears in training: 0   PASS
+Rows of field_a.csv that appear in training: 0   PASS
+Repeated texts inside training: 27   (for your data audit)
+Training texts that also appear in the frozen test: 0   (decide what to do, and record it)
+-------------------------------------------------------------------------------------------------
+Leak check passed

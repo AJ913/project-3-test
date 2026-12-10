@@ -1,0 +1,159 @@
+{
+  "counts": {
+    "banking77_total": 10003,
+    "oos_train_optional": 100,
+    "train_b77": 8002,
+    "val_b77": 2001,
+    "val_oos": 100,
+    "val_total": 2101
+  },
+  "duplicate_audit": {
+    "conflicting_intent_groups": 1,
+    "conflicting_queue_groups": 0,
+    "exact_duplicates_in_b77_train": 0,
+    "multi_row_normalized_groups": 31,
+    "normalized_duplicates_in_b77_train": 31,
+    "train_val_normalized_overlap": 0
+  },
+  "indian_term_counts_in_b77_train": {
+    "aadhaar": 0,
+    "aadhar": 0,
+    "gpay": 0,
+    "ifsc": 0,
+    "imps": 0,
+    "inr": 0,
+    "kyc": 0,
+    "neft": 0,
+    "otp": 0,
+    "pan": 0,
+    "paytm": 0,
+    "phonepe": 0,
+    "rtgs": 0,
+    "rupay": 0,
+    "rupee": 0,
+    "rupees": 0,
+    "upi": 0
+  },
+  "intent_counts": {
+    "largest_5": {
+      "balance_not_updated_after_cheque_or_cash_deposit": 181,
+      "card_payment_fee_charged": 187,
+      "cash_withdrawal_charge": 177,
+      "direct_debit_payment_not_recognised": 182,
+      "wrong_amount_of_cash_received": 180
+    },
+    "smallest_5": {
+      "card_acceptance": 59,
+      "card_swallowed": 61,
+      "contactless_not_working": 35,
+      "lost_or_stolen_card": 82,
+      "virtual_card_not_working": 41
+    },
+    "train_min_median_max": [
+      28,
+      101.0,
+      149
+    ],
+    "val_min_median_max": [
+      7,
+      26.0,
+      38
+    ]
+  },
+  "message_length_words": {
+    "five_longest": [
+      {
+        "intent": "unable_to_verify_identity",
+        "text": "Hearing back from us regarding your important verification results may take 10 minutes to one hour time.  If verification results do fail, double-check to make ",
+        "words": 79
+      },
+      {
+        "intent": "transfer_fee_charged",
+        "text": "Hi! I'm a university student studying abroad and I noticed that when I was trying to cross-reference my budget for this month that there were extra fees I was n",
+        "words": 78
+      },
+      {
+        "intent": "unable_to_verify_identity",
+        "text": "Hearing about your verification results from us may take anywhere from 10 minutes to approximately one hour.  If this verification has in fact, failed, double-c",
+        "words": 75
+      },
+      {
+        "intent": "unable_to_verify_identity",
+        "text": "You will hear back from us about your verification results in 10 minutes to a one hour timeframe.  If these verification results do fail, please double-check to",
+        "words": 70
+      },
+      {
+        "intent": "unable_to_verify_identity",
+        "text": "It can take between 10 minutes to an hour before you hear back from us about the verification result.  Please try again if your verification fails.  Make sure y",
+        "words": 70
+      }
+    ],
+    "five_shortest": [
+      {
+        "intent": "cancel_transfer",
+        "text": "Cancel Transaction",
+        "words": 2
+      },
+      {
+        "intent": "passcode_forgotten",
+        "text": "passcode retrieval",
+        "words": 2
+      },
+      {
+        "intent": "passcode_forgotten",
+        "text": "Lost password",
+        "words": 2
+      },
+      {
+        "intent": "pending_card_payment",
+        "text": "pending transaction?",
+        "words": 2
+      },
+      {
+        "intent": "declined_transfer",
+        "text": "Transfer declined.",
+        "words": 2
+      }
+    ],
+    "max": 79,
+    "median": 10.0,
+    "min": 2,
+    "p95": 29.0
+  },
+  "queue_distribution": {
+    "raw_b77_train": {
+      "ACCOUNT": 1013,
+      "CARDS": 2390,
+      "CASH": 644,
+      "CHARGES": 2560,
+      "FRAUD": 799,
+      "TOPUPS": 1188,
+      "TRANSFERS": 1409
+    },
+    "train": {
+      "ACCOUNT": 813,
+      "CARDS": 1910,
+      "CASH": 514,
+      "CHARGES": 2049,
+      "FRAUD": 637,
+      "TOPUPS": 948,
+      "TRANSFERS": 1131
+    },
+    "val": {
+      "ACCOUNT": 200,
+      "CARDS": 480,
+      "CASH": 130,
+      "CHARGES": 511,
+      "FRAUD": 162,
+      "OUT_OF_SCOPE": 100,
+      "TOPUPS": 240,
+      "TRANSFERS": 278
+    }
+  },
+  "seed": 42,
+  "sha256": {
+    "train.csv": "a76d40ce5999705f2eab314e8641da7a94e549499c140af36cb7cdf9651141cb",
+    "val.csv": "a5484fef7960a97b6bc2b6a8914ed88a93f4335d8a882db90b5545cda07fa508"
+  },
+  "splitter": "StratifiedGroupKFold(n_splits=5, fold=0, group=accept_norm_text, stratify=77_intents)"
+}

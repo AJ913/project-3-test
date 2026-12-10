@@ -1,0 +1,133 @@
+## Sources
+Banking77 train rows 10003, test rows 3080
+
+## Counts per intent (Banking77 train)
+Smallest 5: contactless_not_working 35, virtual_card_not_working 41, card_acceptance 59, card_swallowed 61, lost_or_stolen_card 82
+Largest 5: card_payment_fee_charged 187, direct_debit_payment_not_recognised 182, balance_not_updated_after_cheque_or_cash_deposit 181, wrong_amount_of_cash_received 180, cash_withdrawal_charge 177
+Intents 77; min 35, median 127, max 187
+
+## Queue mix: Banking77 train vs frozen test
+queue        intents   train  train %  frozen  frozen %
+FRAUD              6     799     8.0%     240      7.1%
+CARDS             21    2390    23.9%     840     24.9%
+CHARGES           17    2560    25.6%     680     20.1%
+TRANSFERS         10    1409    14.1%     400     11.8%
+TOPUPS             9    1188    11.9%     360     10.7%
+ACCOUNT            9    1013    10.1%     360     10.7%
+CASH               5     644     6.4%     200      5.9%
+OUT_OF_SCOPE       0       0     0.0%     300      8.9%
+
+## Message length in words (Banking77 train)
+min 2, median 10, 95th pct 29, max 79, mean 11.9
+Shortest 5:
+  [cancel_transfer] Cancel Transaction
+  [passcode_forgotten] passcode retrieval
+  [passcode_forgotten] Lost password
+  [pending_card_payment] pending transaction?
+  [declined_transfer] Transfer declined.
+Longest 5 (first 120 chars):
+  [unable_to_verify_identity, 70 words] You will hear back from us about your verification results in 10 minutes to a one hour timeframe.  If these verification
+  [unable_to_verify_identity, 70 words] It can take between 10 minutes to an hour before you hear back from us about the verification result.  Please try again 
+  [unable_to_verify_identity, 75 words] Hearing about your verification results from us may take anywhere from 10 minutes to approximately one hour.  If this ve
+  [transfer_fee_charged, 78 words] Hi! I'm a university student studying abroad and I noticed that when I was trying to cross-reference my budget for this 
+  [unable_to_verify_identity, 79 words] Hearing back from us regarding your important verification results may take 10 minutes to one hour time.  If verificatio
+
+## Repeats and conflicts (after normalising like client/accept.py)
+Distinct normalised texts 9972; texts that repeat 31; extra rows 31
+Texts with two different intents: 1
+  'has my top up gone through' -> ['pending_top_up', 'top_up_reverted']  queues ['TOPUPS']
+Conflicts that also cross queues: 0
+
+## Split
+train 8482  val 1595
+  ACCOUNT      train   859  val  151
+  CARDS        train  2028  val  357
+  CASH         train   547  val   96
+  CHARGES      train  2174  val  384
+  FRAUD        train   679  val  119
+  OUT_OF_SCOPE train     0  val  100
+  TOPUPS       train   998  val  177
+  TRANSFERS    train  1197  val  211
+Intents in val: 77 of 77 (plus out_of_scope)
+
+## 50-message read sample (seed 42, from data/splits/train.csv)
+  TR01825	TRANSFERS	cancel_transfer	Help me cancel a transaction.
+  TR00410	CHARGES	card_payment_wrong_exchange_rate	What do i do if the exchange rate was wrong for the item i bought overseas?
+  TR04507	FRAUD	lost_or_stolen_phone	I no longer have my phone, what should I do?
+  TR04013	FRAUD	direct_debit_payment_not_recognised	My account shows a direct debit charge that I have never seen before
+  TR03658	TOPUPS	topping_up_by_card	my top up isnt there yet where do i find it
+  TR02287	TRANSFERS	transfer_not_received_by_recipient	I do not know where the transaction is.
+  TR01680	TOPUPS	pending_top_up	My top-up seems to be pending for a long time?
+  TR01425	CARDS	pin_blocked	Can someone help me unblock my pin?
+  TR06913	CARDS	order_physical_card	Do I get a real card?
+  TR00521	CHARGES	extra_charge_on_statement	Why was I charged $1 in a transaction?
+  TR00489	CHARGES	extra_charge_on_statement	What is the $1 transaction on my account?
+  TR01536	CARDS	contactless_not_working	How do I troubleshoot when contactless doesn't work?
+  TR03583	CARDS	visa_or_mastercard	I would like to know if you use Visa or Mastercard.
+  TR03812	FRAUD	compromised_card	Someone might have had access to my card.
+  TR08280	CARDS	apple_pay_or_google_pay	I'm trying to use my Apple Watch to top up my google pay. Do I need a special app?
+  TR00435	CHARGES	card_payment_wrong_exchange_rate	I guess exchange rate for my payment was not correct, as i charged extra on the last saturday.
+  TR03258	ACCOUNT	why_verify_identity	Can you explain more about why should I verify my identity?
+  TR06874	CARDS	order_physical_card	Where do you export the cards to?
+  TR03612	TOPUPS	topping_up_by_card	I want to top up by card
+  TR07360	TRANSFERS	balance_not_updated_after_bank_transfer	Can you check if my money has reached my account since it is not showing up yet?
+  TR04558	CHARGES	request_refund	Where do I go for a refund?
+  TR00107	CARDS	card_arrival	Is it possible to track the card you sent me?
+  TR02616	CARDS	getting_virtual_card	why hasn't my virtual card come yet?
+  TR06925	CARDS	order_physical_card	Can I revive a physical card.
+  TR05575	ACCOUNT	verify_source_of_funds	How do I find out my source of funds?
+  TR04553	CHARGES	request_refund	Please tell me how to get a refund for something I bought.
+  TR02548	CARDS	getting_virtual_card	Is it possible to order a virtual card?
+  TR03528	CARDS	visa_or_mastercard	Are you Visa or Mastercard?
+  TR05515	ACCOUNT	verify_source_of_funds	Can I see the source of my available money?
+  TR01675	TOPUPS	pending_top_up	I'm a new customer and tried topping up today for the first time. It's still pending and doesn't seem to be working. I need to get this fixed.
+  TR01520	CARDS	contactless_not_working	What do I have to do to get the contactless to work?
+  TR06225	TRANSFERS	receiving_money	How can my friend send money to me?
+  TR01585	CHARGES	top_up_by_bank_transfer_charge	How much does it cost to top up by transfer?
+  TR05882	CARDS	change_pin	Where can I change my PIN?
+  TR05636	TRANSFERS	transfer_timing	How long does it take for a transfer to show up in my account?
+  TR04334	CHARGES	pending_card_payment	It says "pending payment?" Why is it saying this?
+  TR00712	CASH	pending_cash_withdrawal	Can you let me know why my cash withdrawal is still pending?
+  TR07528	FRAUD	cash_withdrawal_not_recognised	There was just a withdrawal but it wasn't me, I've never even visited the town where the withdrawal happened.
+  TR02046	CASH	wrong_amount_of_cash_received	The ATM gave me less cash than requested
+  TR06202	CHARGES	transfer_fee_charged	What is this extra fee while I was doing a transfer?
+  TR01292	FRAUD	lost_or_stolen_card	oh my god I lost my card! what should I do?
+  TR04804	TRANSFERS	declined_transfer	Why are all my transfers failing?  I have the details right and they won't complete.  I've been trying all day and they still won't go through, this is URGENT, please help.
+  TR05926	CARDS	change_pin	Where do I go to change my PIN?
+  TR03151	ACCOUNT	edit_personal_details	Where can I modify my details?
+  TR01140	CARDS	card_not_working	Please help me!  My physical card isn't working right.
+  TR00751	CHARGES	fiat_currency_support	Is the EUR accepted for exchanges?
+  TR03734	CARDS	disposable_card_limits	How many transactions can I make on my disposable card?
+  TR04742	TRANSFERS	declined_transfer	What does the decline message mean
+  TR01308	FRAUD	lost_or_stolen_card	How do I deactivate a stolen card?
+  TR03815	FRAUD	compromised_card	What to do if my card has been used without my permission?
+
+## Indian context in Banking77 train (rows containing the term, case-insensitive)
+  upi            0
+  rupee          0
+  rs             0
+  inr            0
+  ₹              0
+  kyc            0
+  aadhaar        0
+  pan card       0
+  paytm          0
+  gpay           0
+  phonepe        0
+  neft           0
+  imps           0
+  rtgs           0
+  ifsc           0
+  otp            0
+  lakh           0
+  crore          0
+  hai            0
+  nahi           0
+  kya            0
+  paisa          0
+  pound         43
+  euro           2
+  gbp           66
+  sepa          23
+  uk            61
+  dollar        11

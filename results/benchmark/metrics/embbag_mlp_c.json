@@ -1,0 +1,316 @@
+{
+  "record": {
+    "model_name": "embbag_mlp_c",
+    "family": "neural",
+    "source": "Repo C src/neural.py (embeddingbag_mlp_core)",
+    "accuracy": 0.8936147186147186,
+    "accuracy_std": 0.002087370294587183,
+    "macro_precision": 0.8974242686284069,
+    "macro_precision_std": 0.001000408573724834,
+    "macro_recall": 0.8936147186147185,
+    "macro_recall_std": 0.00208737029458716,
+    "macro_f1": 0.8935808011109698,
+    "macro_f1_std": 0.002087939431020794,
+    "weighted_precision": 0.8974242686284071,
+    "weighted_precision_std": 0.0010004085737249041,
+    "weighted_recall": 0.8936147186147186,
+    "weighted_recall_std": 0.002087370294587183,
+    "weighted_f1": 0.8935808011109699,
+    "weighted_f1_std": 0.0020879394310207708,
+    "val_macro_f1": 0.8796035874462093,
+    "val_macro_f1_std": 0.0013044382014103348,
+    "train_macro_f1": 0.9975743207461781,
+    "training_time_seconds": 31.18976234033327,
+    "inference_latency_ms": 0.1690345001179594,
+    "inference_p95_ms": 0.30873205014358973,
+    "batch_throughput_per_s": 48355.159983860176,
+    "model_size_mb": 6.675628662109375,
+    "generalization_gap": 0.10399351963520831,
+    "evaluation_samples": 3080,
+    "num_classes": 77,
+    "dataset_split": "train: repo A split (8,482) | val: 1,495 | test: official Banking77 test (3,080)",
+    "random_seed": [
+      42,
+      43,
+      44
+    ],
+    "n_runs": 3
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "training_time_seconds": 27.128944780999973,
+      "train": {
+        "accuracy": 0.995873614713511,
+        "evaluation_samples": 8482,
+        "macro_precision": 0.9958510947173227,
+        "macro_recall": 0.9959687207523101,
+        "macro_f1": 0.995836405847207,
+        "weighted_precision": 0.9960079730913938,
+        "weighted_recall": 0.995873614713511,
+        "weighted_f1": 0.9958711981526875
+      },
+      "val": {
+        "accuracy": 0.8816053511705686,
+        "evaluation_samples": 1495,
+        "macro_precision": 0.8878389941151921,
+        "macro_recall": 0.8795849102305897,
+        "macro_f1": 0.8799675065858158,
+        "weighted_precision": 0.8862023870849896,
+        "weighted_recall": 0.8816053511705686,
+        "weighted_f1": 0.8802856961970008
+      },
+      "test": {
+        "accuracy": 0.8912337662337663,
+        "evaluation_samples": 3080,
+        "macro_precision": 0.8965285934658713,
+        "macro_recall": 0.8912337662337663,
+        "macro_f1": 0.8912469854458974,
+        "weighted_precision": 0.8965285934658715,
+        "weighted_recall": 0.8912337662337663,
+        "weighted_f1": 0.8912469854458976
+      },
+      "generalization_gap_macro_f1": 0.10458942040130959,
+      "info": {
+        "best_epoch": 20,
+        "epochs_ran": 25,
+        "best_val_loss": 0.4946705996990204,
+        "vocab_size": 6541
+      },
+      "hyperparameters": {
+        "arch": "TriageEmbeddingBag",
+        "scheme": "c_bag",
+        "arch_kwargs": {
+          "embed_dim": 128,
+          "hidden_dim": 128,
+          "dropout": 0.3,
+          "use_max_pool": true,
+          "use_mlp": true
+        },
+        "optimizer": "adamw",
+        "lr": 0.003,
+        "weight_decay": 0.01,
+        "batch_size": 64,
+        "max_epochs": 50,
+        "patience": 5,
+        "label_smoothing": 0.05,
+        "class_weights": true,
+        "grad_clip": 2.0,
+        "seed": 42,
+        "vocab_size": 6541
+      }
+    },
+    {
+      "seed": 43,
+      "training_time_seconds": 34.852413726999885,
+      "train": {
+        "accuracy": 0.9990568262202311,
+        "evaluation_samples": 8482,
+        "macro_precision": 0.9990937869588139,
+        "macro_recall": 0.9991357831185418,
+        "macro_f1": 0.9991091969627708,
+        "weighted_precision": 0.9990669855985372,
+        "weighted_recall": 0.9990568262202311,
+        "weighted_f1": 0.9990559738616275
+      },
+      "val": {
+        "accuracy": 0.8809364548494983,
+        "evaluation_samples": 1495,
+        "macro_precision": 0.8875522259893442,
+        "macro_recall": 0.8763569590208393,
+        "macro_f1": 0.8781558351737213,
+        "weighted_precision": 0.8864554648089975,
+        "weighted_recall": 0.8809364548494983,
+        "weighted_f1": 0.8800368467542107
+      },
+      "test": {
+        "accuracy": 0.8944805194805194,
+        "evaluation_samples": 3080,
+        "macro_precision": 0.8972403294953246,
+        "macro_recall": 0.8944805194805193,
+        "macro_f1": 0.8942238106721706,
+        "weighted_precision": 0.8972403294953247,
+        "weighted_recall": 0.8944805194805194,
+        "weighted_f1": 0.8942238106721704
+      },
+      "generalization_gap_macro_f1": 0.10488538629060018,
+      "info": {
+        "best_epoch": 28,
+        "epochs_ran": 33,
+        "best_val_loss": 0.47816699743270874,
+        "vocab_size": 6541
+      },
+      "hyperparameters": {
+        "arch": "TriageEmbeddingBag",
+        "scheme": "c_bag",
+        "arch_kwargs": {
+          "embed_dim": 128,
+          "hidden_dim": 128,
+          "dropout": 0.3,
+          "use_max_pool": true,
+          "use_mlp": true
+        },
+        "optimizer": "adamw",
+        "lr": 0.003,
+        "weight_decay": 0.01,
+        "batch_size": 64,
+        "max_epochs": 50,
+        "patience": 5,
+        "label_smoothing": 0.05,
+        "class_weights": true,
+        "grad_clip": 2.0,
+        "seed": 43,
+        "vocab_size": 6541
+      }
+    },
+    {
+      "seed": 44,
+      "training_time_seconds": 31.58792851299995,
+      "train": {
+        "accuracy": 0.9976420655505777,
+        "evaluation_samples": 8482,
+        "macro_precision": 0.997732693147303,
+        "macro_recall": 0.997857480425226,
+        "macro_f1": 0.9977773594285567,
+        "weighted_precision": 0.9976752842252842,
+        "weighted_recall": 0.9976420655505777,
+        "weighted_f1": 0.9976396917790755
+      },
+      "val": {
+        "accuracy": 0.8809364548494983,
+        "evaluation_samples": 1495,
+        "macro_precision": 0.8879558403705101,
+        "macro_recall": 0.8793862403023194,
+        "macro_f1": 0.8806874205790906,
+        "weighted_precision": 0.885884761608654,
+        "weighted_recall": 0.8809364548494983,
+        "weighted_f1": 0.8806092431954653
+      },
+      "test": {
+        "accuracy": 0.8951298701298701,
+        "evaluation_samples": 3080,
+        "macro_precision": 0.8985038829240246,
+        "macro_recall": 0.8951298701298701,
+        "macro_f1": 0.8952716072148416,
+        "weighted_precision": 0.8985038829240249,
+        "weighted_recall": 0.8951298701298701,
+        "weighted_f1": 0.8952716072148419
+      },
+      "generalization_gap_macro_f1": 0.10250575221371516,
+      "info": {
+        "best_epoch": 24,
+        "epochs_ran": 29,
+        "best_val_loss": 0.48361390829086304,
+        "vocab_size": 6541
+      },
+      "hyperparameters": {
+        "arch": "TriageEmbeddingBag",
+        "scheme": "c_bag",
+        "arch_kwargs": {
+          "embed_dim": 128,
+          "hidden_dim": 128,
+          "dropout": 0.3,
+          "use_max_pool": true,
+          "use_mlp": true
+        },
+        "optimizer": "adamw",
+        "lr": 0.003,
+        "weight_decay": 0.01,
+        "batch_size": 64,
+        "max_epochs": 50,
+        "patience": 5,
+        "label_smoothing": 0.05,
+        "class_weights": true,
+        "grad_clip": 2.0,
+        "seed": 44,
+        "vocab_size": 6541
+      }
+    }
+  ],
+  "latency": {
+    "p50_ms": 0.1690345001179594,
+    "p95_ms": 0.30873205014358973,
+    "p99_ms": 0.5865184600361313,
+    "mean_ms": 0.19650798600355301,
+    "batch_throughput_per_s": 48355.159983860176,
+    "messages_timed": 1000
+  },
+  "top_confusions": [
+    {
+      "true": "why_verify_identity",
+      "predicted": "verify_my_identity",
+      "count": 11
+    },
+    {
+      "true": "get_physical_card",
+      "predicted": "pin_blocked",
+      "count": 6
+    },
+    {
+      "true": "declined_card_payment",
+      "predicted": "reverted_card_payment?",
+      "count": 6
+    },
+    {
+      "true": "transfer_not_received_by_recipient",
+      "predicted": "balance_not_updated_after_bank_transfer",
+      "count": 6
+    },
+    {
+      "true": "fiat_currency_support",
+      "predicted": "exchange_via_app",
+      "count": 5
+    },
+    {
+      "true": "declined_transfer",
+      "predicted": "declined_card_payment",
+      "count": 5
+    },
+    {
+      "true": "why_verify_identity",
+      "predicted": "unable_to_verify_identity",
+      "count": 4
+    },
+    {
+      "true": "get_disposable_virtual_card",
+      "predicted": "getting_virtual_card",
+      "count": 4
+    },
+    {
+      "true": "receiving_money",
+      "predicted": "transfer_into_account",
+      "count": 4
+    },
+    {
+      "true": "transfer_timing",
+      "predicted": "balance_not_updated_after_bank_transfer",
+      "count": 4
+    },
+    {
+      "true": "beneficiary_not_allowed",
+      "predicted": "failed_transfer",
+      "count": 4
+    },
+    {
+      "true": "pending_transfer",
+      "predicted": "balance_not_updated_after_bank_transfer",
+      "count": 4
+    },
+    {
+      "true": "top_up_failed",
+      "predicted": "top_up_reverted",
+      "count": 4
+    },
+    {
+      "true": "pin_blocked",
+      "predicted": "change_pin",
+      "count": 3
+    },
+    {
+      "true": "balance_not_updated_after_bank_transfer",
+      "predicted": "pending_transfer",
+      "count": 3
+    }
+  ],
+  "checkpoint": "artifacts/checkpoints/embbag_mlp_c"
+}

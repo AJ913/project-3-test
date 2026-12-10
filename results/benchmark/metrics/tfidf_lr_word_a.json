@@ -1,0 +1,175 @@
+{
+  "record": {
+    "model_name": "tfidf_lr_word_a",
+    "family": "classical",
+    "source": "Repo A src/baseline.py",
+    "accuracy": 0.8892857142857142,
+    "accuracy_std": 0.0,
+    "macro_precision": 0.8945772103501779,
+    "macro_precision_std": 0.0,
+    "macro_recall": 0.8892857142857142,
+    "macro_recall_std": 0.0,
+    "macro_f1": 0.8895368707065787,
+    "macro_f1_std": 0.0,
+    "weighted_precision": 0.894577210350178,
+    "weighted_precision_std": 0.0,
+    "weighted_recall": 0.8892857142857142,
+    "weighted_recall_std": 0.0,
+    "weighted_f1": 0.8895368707065787,
+    "weighted_f1_std": 0.0,
+    "val_macro_f1": 0.8766318928971064,
+    "val_macro_f1_std": 0.0,
+    "train_macro_f1": 0.9990512566325067,
+    "training_time_seconds": 18.815567715000043,
+    "inference_latency_ms": 0.649581499942542,
+    "inference_p95_ms": 0.8506058000989469,
+    "batch_throughput_per_s": 43670.03111642776,
+    "model_size_mb": 11.765852928161621,
+    "generalization_gap": 0.10951438592592799,
+    "evaluation_samples": 3080,
+    "num_classes": 77,
+    "dataset_split": "train: repo A split (8,482) | val: 1,495 | test: official Banking77 test (3,080)",
+    "random_seed": 42,
+    "n_runs": 1
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "training_time_seconds": 18.815567715000043,
+      "train": {
+        "accuracy": 0.9990568262202311,
+        "evaluation_samples": 8482,
+        "macro_precision": 0.9989969214100114,
+        "macro_recall": 0.9991152939868181,
+        "macro_f1": 0.9990512566325067,
+        "weighted_precision": 0.9990659322154479,
+        "weighted_recall": 0.9990568262202311,
+        "weighted_f1": 0.9990566867042684
+      },
+      "val": {
+        "accuracy": 0.8822742474916387,
+        "evaluation_samples": 1495,
+        "macro_precision": 0.8893126467055498,
+        "macro_recall": 0.8735032588859553,
+        "macro_f1": 0.8766318928971064,
+        "weighted_precision": 0.888753817530742,
+        "weighted_recall": 0.8822742474916387,
+        "weighted_f1": 0.8814203716688331
+      },
+      "test": {
+        "accuracy": 0.8892857142857142,
+        "evaluation_samples": 3080,
+        "macro_precision": 0.8945772103501779,
+        "macro_recall": 0.8892857142857142,
+        "macro_f1": 0.8895368707065787,
+        "weighted_precision": 0.894577210350178,
+        "weighted_recall": 0.8892857142857142,
+        "weighted_f1": 0.8895368707065787
+      },
+      "generalization_gap_macro_f1": 0.10951438592592799,
+      "info": {
+        "val_accuracy_by_C": {
+          "10.0": 0.8822742474916387
+        },
+        "C": 10.0
+      },
+      "hyperparameters": {
+        "features": "a",
+        "C_grid": [
+          10.0
+        ],
+        "C": 10.0,
+        "class_weight": null,
+        "max_iter": 2000,
+        "oof_noise_weighting": false,
+        "solver": "lbfgs"
+      }
+    }
+  ],
+  "latency": {
+    "p50_ms": 0.649581499942542,
+    "p95_ms": 0.8506058000989469,
+    "p99_ms": 1.2870083400116525,
+    "mean_ms": 0.6824927480017777,
+    "batch_throughput_per_s": 43670.03111642776,
+    "messages_timed": 1000
+  },
+  "top_confusions": [
+    {
+      "true": "card_acceptance",
+      "predicted": "card_not_working",
+      "count": 5
+    },
+    {
+      "true": "contactless_not_working",
+      "predicted": "card_not_working",
+      "count": 5
+    },
+    {
+      "true": "unable_to_verify_identity",
+      "predicted": "verify_my_identity",
+      "count": 5
+    },
+    {
+      "true": "verify_my_identity",
+      "predicted": "why_verify_identity",
+      "count": 5
+    },
+    {
+      "true": "balance_not_updated_after_bank_transfer",
+      "predicted": "transfer_not_received_by_recipient",
+      "count": 4
+    },
+    {
+      "true": "top_up_reverted",
+      "predicted": "top_up_failed",
+      "count": 4
+    },
+    {
+      "true": "top_up_failed",
+      "predicted": "top_up_reverted",
+      "count": 4
+    },
+    {
+      "true": "why_verify_identity",
+      "predicted": "verify_my_identity",
+      "count": 4
+    },
+    {
+      "true": "pin_blocked",
+      "predicted": "get_physical_card",
+      "count": 4
+    },
+    {
+      "true": "pending_transfer",
+      "predicted": "balance_not_updated_after_bank_transfer",
+      "count": 4
+    },
+    {
+      "true": "pending_top_up",
+      "predicted": "top_up_failed",
+      "count": 4
+    },
+    {
+      "true": "virtual_card_not_working",
+      "predicted": "getting_virtual_card",
+      "count": 4
+    },
+    {
+      "true": "fiat_currency_support",
+      "predicted": "exchange_via_app",
+      "count": 4
+    },
+    {
+      "true": "wrong_exchange_rate_for_cash_withdrawal",
+      "predicted": "card_payment_wrong_exchange_rate",
+      "count": 4
+    },
+    {
+      "true": "card_payment_not_recognised",
+      "predicted": "extra_charge_on_statement",
+      "count": 4
+    }
+  ],
+  "checkpoint": "artifacts/checkpoints/tfidf_lr_word_a"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "tfidf_lr",
+  "commit": "5c516ea",
+  "tree": "clean",
+  "time_ist": "2026-12-09 21:47",
+  "n": 3380,
+  "auto": 2672,
+  "mis": 34,
+  "fraud": 240,
+  "fraud_missed": 4,
+  "oos": 300,
+  "oos_auto": 15,
+  "humans": 708,
+  "cost": 5282.84,
+  "terms": {
+    "Fraud messages auto-routed to a wrong queue": true,
+    "Out-of-scope messages auto-routed": true,
+    "Misroutes among auto-routed messages": true,
+    "Messages auto-routed": true,
+    "Cost per 1,000 messages": true
+  },
+  "all_terms_pass": true
+}
