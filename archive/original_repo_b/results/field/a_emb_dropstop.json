@@ -1,0 +1,22 @@
+{
+  "gold": "data/field_a.csv",
+  "pred": "results/field/a_emb_dropstop.csv",
+  "commit": "",
+  "n": 360,
+  "auto": 108,
+  "mis": 3,
+  "fraud": 90,
+  "fraud_missed": 1,
+  "oos": 0,
+  "oos_auto": 0,
+  "humans": 252,
+  "cost": 14288.89,
+  "terms": {
+    "Fraud messages auto-routed to a wrong queue": true,
+    "Out-of-scope messages auto-routed": null,
+    "Misroutes among auto-routed messages": true,
+    "Messages auto-routed": false,
+    "Cost per 1,000 messages": false
+  },
+  "all_terms_pass": false
+}

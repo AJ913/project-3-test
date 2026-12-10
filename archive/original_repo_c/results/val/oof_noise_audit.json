@@ -1,0 +1,912 @@
+{
+  "n_train": 8002,
+  "oof_intent_accuracy_pct": 89.55,
+  "oof_queue_accuracy_pct": 96.53,
+  "n_intent_disagreements": 836,
+  "n_cross_queue_disagreements": 278,
+  "n_within_queue_disagreements": 558,
+  "suspected_label_noise_count": 134,
+  "suspected_label_noise_pct": 1.67,
+  "top_cross_queue_intent_confusions": [
+    {
+      "pair": "pending_cash_withdrawal (CASH) -> cash_withdrawal_not_recognised (FRAUD)",
+      "count": 5
+    },
+    {
+      "pair": "reverted_card_payment? (CHARGES) -> declined_card_payment (CARDS)",
+      "count": 5
+    },
+    {
+      "pair": "extra_charge_on_statement (CHARGES) -> card_payment_not_recognised (FRAUD)",
+      "count": 4
+    },
+    {
+      "pair": "declined_card_payment (CARDS) -> declined_transfer (TRANSFERS)",
+      "count": 4
+    },
+    {
+      "pair": "top_up_limits (TOPUPS) -> top_up_by_card_charge (CHARGES)",
+      "count": 3
+    },
+    {
+      "pair": "supported_cards_and_currencies (CARDS) -> fiat_currency_support (CHARGES)",
+      "count": 3
+    },
+    {
+      "pair": "direct_debit_payment_not_recognised (FRAUD) -> extra_charge_on_statement (CHARGES)",
+      "count": 3
+    },
+    {
+      "pair": "declined_cash_withdrawal (CASH) -> cash_withdrawal_charge (CHARGES)",
+      "count": 3
+    },
+    {
+      "pair": "declined_cash_withdrawal (CASH) -> declined_card_payment (CARDS)",
+      "count": 3
+    },
+    {
+      "pair": "declined_cash_withdrawal (CASH) -> pin_blocked (CARDS)",
+      "count": 3
+    },
+    {
+      "pair": "pending_card_payment (CHARGES) -> pending_transfer (TRANSFERS)",
+      "count": 3
+    },
+    {
+      "pair": "declined_card_payment (CARDS) -> pending_card_payment (CHARGES)",
+      "count": 3
+    },
+    {
+      "pair": "receiving_money (TRANSFERS) -> exchange_via_app (CHARGES)",
+      "count": 3
+    },
+    {
+      "pair": "top_up_by_cash_or_cheque (TOPUPS) -> supported_cards_and_currencies (CARDS)",
+      "count": 3
+    },
+    {
+      "pair": "top_up_failed (TOPUPS) -> declined_card_payment (CARDS)",
+      "count": 3
+    },
+    {
+      "pair": "exchange_via_app (CHARGES) -> supported_cards_and_currencies (CARDS)",
+      "count": 2
+    },
+    {
+      "pair": "lost_or_stolen_card (FRAUD) -> card_arrival (CARDS)",
+      "count": 2
+    },
+    {
+      "pair": "age_limit (ACCOUNT) -> getting_spare_card (CARDS)",
+      "count": 2
+    },
+    {
+      "pair": "pending_top_up (TOPUPS) -> verify_source_of_funds (ACCOUNT)",
+      "count": 2
+    },
+    {
+      "pair": "wrong_amount_of_cash_received (CASH) -> cancel_transfer (TRANSFERS)",
+      "count": 2
+    }
+  ],
+  "top_within_queue_intent_confusions": [
+    {
+      "pair": "top_up_reverted -> top_up_failed (TOPUPS)",
+      "count": 11
+    },
+    {
+      "pair": "direct_debit_payment_not_recognised -> card_payment_not_recognised (FRAUD)",
+      "count": 11
+    },
+    {
+      "pair": "card_payment_wrong_exchange_rate -> wrong_exchange_rate_for_cash_withdrawal (CHARGES)",
+      "count": 9
+    },
+    {
+      "pair": "pending_top_up -> top_up_failed (TOPUPS)",
+      "count": 9
+    },
+    {
+      "pair": "beneficiary_not_allowed -> failed_transfer (TRANSFERS)",
+      "count": 9
+    },
+    {
+      "pair": "card_arrival -> card_delivery_estimate (CARDS)",
+      "count": 8
+    },
+    {
+      "pair": "card_delivery_estimate -> card_arrival (CARDS)",
+      "count": 8
+    },
+    {
+      "pair": "pin_blocked -> get_physical_card (CARDS)",
+      "count": 8
+    },
+    {
+      "pair": "why_verify_identity -> unable_to_verify_identity (ACCOUNT)",
+      "count": 8
+    },
+    {
+      "pair": "why_verify_identity -> verify_my_identity (ACCOUNT)",
+      "count": 8
+    }
+  ],
+  "top_queue_confusions": [
+    {
+      "pair": "CHARGES -> CARDS",
+      "count": 18
+    },
+    {
+      "pair": "TRANSFERS -> CHARGES",
+      "count": 17
+    },
+    {
+      "pair": "CHARGES -> TRANSFERS",
+      "count": 16
+    },
+    {
+      "pair": "TOPUPS -> TRANSFERS",
+      "count": 16
+    },
+    {
+      "pair": "TOPUPS -> CARDS",
+      "count": 14
+    },
+    {
+      "pair": "ACCOUNT -> CARDS",
+      "count": 14
+    },
+    {
+      "pair": "FRAUD -> CHARGES",
+      "count": 13
+    },
+    {
+      "pair": "CARDS -> CHARGES",
+      "count": 12
+    },
+    {
+      "pair": "CASH -> CARDS",
+      "count": 12
+    },
+    {
+      "pair": "CARDS -> TOPUPS",
+      "count": 10
+    },
+    {
+      "pair": "CHARGES -> FRAUD",
+      "count": 10
+    },
+    {
+      "pair": "CASH -> FRAUD",
+      "count": 10
+    },
+    {
+      "pair": "CARDS -> FRAUD",
+      "count": 9
+    },
+    {
+      "pair": "CASH -> TRANSFERS",
+      "count": 9
+    },
+    {
+      "pair": "CHARGES -> CASH",
+      "count": 7
+    }
+  ],
+  "most_cross_queue_confused_intents": [
+    {
+      "intent": "declined_cash_withdrawal [CASH]",
+      "cross_queue_errors": 15
+    },
+    {
+      "intent": "declined_card_payment [CARDS]",
+      "cross_queue_errors": 12
+    },
+    {
+      "intent": "direct_debit_payment_not_recognised [FRAUD]",
+      "cross_queue_errors": 11
+    },
+    {
+      "intent": "pending_cash_withdrawal [CASH]",
+      "cross_queue_errors": 10
+    },
+    {
+      "intent": "supported_cards_and_currencies [CARDS]",
+      "cross_queue_errors": 9
+    },
+    {
+      "intent": "transfer_not_received_by_recipient [TRANSFERS]",
+      "cross_queue_errors": 8
+    },
+    {
+      "intent": "card_payment_not_recognised [FRAUD]",
+      "cross_queue_errors": 8
+    },
+    {
+      "intent": "reverted_card_payment? [CHARGES]",
+      "cross_queue_errors": 8
+    },
+    {
+      "intent": "top_up_failed [TOPUPS]",
+      "cross_queue_errors": 8
+    },
+    {
+      "intent": "top_up_by_cash_or_cheque [TOPUPS]",
+      "cross_queue_errors": 7
+    },
+    {
+      "intent": "country_support [ACCOUNT]",
+      "cross_queue_errors": 7
+    },
+    {
+      "intent": "wrong_amount_of_cash_received [CASH]",
+      "cross_queue_errors": 6
+    },
+    {
+      "intent": "topping_up_by_card [TOPUPS]",
+      "cross_queue_errors": 6
+    },
+    {
+      "intent": "pending_card_payment [CHARGES]",
+      "cross_queue_errors": 6
+    },
+    {
+      "intent": "receiving_money [TRANSFERS]",
+      "cross_queue_errors": 6
+    }
+  ],
+  "high_confidence_cross_queue_suspects": [
+    {
+      "id": "TR5406",
+      "text": "The card payment didn't work",
+      "given_intent": "reverted_card_payment?",
+      "given_queue": "CHARGES",
+      "oof_pred_intent": "declined_card_payment",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.0149,
+      "p_pred": 0.9259
+    },
+    {
+      "id": "TR6640",
+      "text": "The amount of cash I requested to withdrawal did not match what I received when exchanged",
+      "given_intent": "wrong_exchange_rate_for_cash_withdrawal",
+      "given_queue": "CHARGES",
+      "oof_pred_intent": "wrong_amount_of_cash_received",
+      "oof_pred_queue": "CASH",
+      "p_given": 0.0327,
+      "p_pred": 0.9001
+    },
+    {
+      "id": "TR6355",
+      "text": "How can I put more money into my account?",
+      "given_intent": "top_up_by_cash_or_cheque",
+      "given_queue": "TOPUPS",
+      "oof_pred_intent": "transfer_into_account",
+      "oof_pred_queue": "TRANSFERS",
+      "p_given": 0.0063,
+      "p_pred": 0.8978
+    },
+    {
+      "id": "TR6100",
+      "text": "What currencies can I use to top up my account?",
+      "given_intent": "transfer_into_account",
+      "given_queue": "TRANSFERS",
+      "oof_pred_intent": "supported_cards_and_currencies",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.0037,
+      "p_pred": 0.8758
+    },
+    {
+      "id": "TR3803",
+      "text": "I need to cancel a transaction on my debit card.",
+      "given_intent": "direct_debit_payment_not_recognised",
+      "given_queue": "FRAUD",
+      "oof_pred_intent": "cancel_transfer",
+      "oof_pred_queue": "TRANSFERS",
+      "p_given": 0.0731,
+      "p_pred": 0.8597
+    },
+    {
+      "id": "TR0663",
+      "text": "I am not seeing recent cash withdrawal on my account.",
+      "given_intent": "pending_cash_withdrawal",
+      "given_queue": "CASH",
+      "oof_pred_intent": "cash_withdrawal_not_recognised",
+      "oof_pred_queue": "FRAUD",
+      "p_given": 0.0783,
+      "p_pred": 0.8362
+    },
+    {
+      "id": "TR4191",
+      "text": "I tried to make a payment with my card and it was declined. Why is it pending?",
+      "given_intent": "pending_card_payment",
+      "given_queue": "CHARGES",
+      "oof_pred_intent": "declined_card_payment",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.0951,
+      "p_pred": 0.7971
+    },
+    {
+      "id": "TR4056",
+      "text": "i entered my pin in wrong and got it frozen. how many tries do i have",
+      "given_intent": "declined_cash_withdrawal",
+      "given_queue": "CASH",
+      "oof_pred_intent": "pin_blocked",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.0029,
+      "p_pred": 0.7687
+    },
+    {
+      "id": "TR2333",
+      "text": "Which currencies do you handle?",
+      "given_intent": "supported_cards_and_currencies",
+      "given_queue": "CARDS",
+      "oof_pred_intent": "fiat_currency_support",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.0739,
+      "p_pred": 0.7512
+    },
+    {
+      "id": "TR5152",
+      "text": "I need a transaction reversed from my account.",
+      "given_intent": "transaction_charged_twice",
+      "given_queue": "CHARGES",
+      "oof_pred_intent": "cancel_transfer",
+      "oof_pred_queue": "TRANSFERS",
+      "p_given": 0.0144,
+      "p_pred": 0.7348
+    },
+    {
+      "id": "TR0507",
+      "text": "I see a charge of 1L I do not recognize on my statement",
+      "given_intent": "extra_charge_on_statement",
+      "given_queue": "CHARGES",
+      "oof_pred_intent": "card_payment_not_recognised",
+      "oof_pred_queue": "FRAUD",
+      "p_given": 0.1567,
+      "p_pred": 0.7169
+    },
+    {
+      "id": "TR2376",
+      "text": "Can I use this app for any currency?",
+      "given_intent": "supported_cards_and_currencies",
+      "given_queue": "CARDS",
+      "oof_pred_intent": "exchange_via_app",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.0408,
+      "p_pred": 0.7164
+    },
+    {
+      "id": "TR0517",
+      "text": "What is this fee debit on my account?",
+      "given_intent": "extra_charge_on_statement",
+      "given_queue": "CHARGES",
+      "oof_pred_intent": "direct_debit_payment_not_recognised",
+      "oof_pred_queue": "FRAUD",
+      "p_given": 0.0422,
+      "p_pred": 0.6917
+    },
+    {
+      "id": "TR1195",
+      "text": "Can you tell me the status of my new card?",
+      "given_intent": "lost_or_stolen_card",
+      "given_queue": "FRAUD",
+      "oof_pred_intent": "card_arrival",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.0161,
+      "p_pred": 0.6689
+    },
+    {
+      "id": "TR5902",
+      "text": "Do I need to convert my currency from GBP before transferring?",
+      "given_intent": "receiving_money",
+      "given_queue": "TRANSFERS",
+      "oof_pred_intent": "exchange_via_app",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.0429,
+      "p_pred": 0.6649
+    }
+  ],
+  "random_50_label_audit_seed42": [
+    {
+      "id": "TR0510",
+      "text": "Why does my statement show a $1 charge on my account?",
+      "intent": "extra_charge_on_statement",
+      "queue": "CHARGES",
+      "oof_pred_intent": "extra_charge_on_statement",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.9837,
+      "p_pred": 0.9837
+    },
+    {
+      "id": "TR0544",
+      "text": "Can you tell me why I was charged $1 for a transaction?",
+      "intent": "extra_charge_on_statement",
+      "queue": "CHARGES",
+      "oof_pred_intent": "extra_charge_on_statement",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.6107,
+      "p_pred": 0.6107
+    },
+    {
+      "id": "TR0685",
+      "text": "I have a cash withdrawal that says it's pending, why?",
+      "intent": "pending_cash_withdrawal",
+      "queue": "CASH",
+      "oof_pred_intent": "pending_cash_withdrawal",
+      "oof_pred_queue": "CASH",
+      "p_given": 0.8686,
+      "p_pred": 0.8686
+    },
+    {
+      "id": "TR0710",
+      "text": "Can I have money in more than one currency in my account?",
+      "intent": "fiat_currency_support",
+      "queue": "CHARGES",
+      "oof_pred_intent": "fiat_currency_support",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.4828,
+      "p_pred": 0.4828
+    },
+    {
+      "id": "TR0736",
+      "text": "What are all the fiat currencies that are supported for both exchange and holding?",
+      "intent": "fiat_currency_support",
+      "queue": "CHARGES",
+      "oof_pred_intent": "fiat_currency_support",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.9692,
+      "p_pred": 0.9692
+    },
+    {
+      "id": "TR0750",
+      "text": "What kind of fiat currencies are supported for holding and exchange?",
+      "intent": "fiat_currency_support",
+      "queue": "CHARGES",
+      "oof_pred_intent": "fiat_currency_support",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.9889,
+      "p_pred": 0.9889
+    },
+    {
+      "id": "TR1022",
+      "text": "How do I check security settings on my card?",
+      "intent": "card_not_working",
+      "queue": "CARDS",
+      "oof_pred_intent": "card_not_working",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.6041,
+      "p_pred": 0.6041
+    },
+    {
+      "id": "TR1321",
+      "text": "Can I open an account for my offspring?",
+      "intent": "age_limit",
+      "queue": "ACCOUNT",
+      "oof_pred_intent": "age_limit",
+      "oof_pred_queue": "ACCOUNT",
+      "p_given": 0.9155,
+      "p_pred": 0.9155
+    },
+    {
+      "id": "TR1456",
+      "text": "Is there a top up fee for transfer?",
+      "intent": "top_up_by_bank_transfer_charge",
+      "queue": "CHARGES",
+      "oof_pred_intent": "top_up_by_bank_transfer_charge",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.5978,
+      "p_pred": 0.5978
+    },
+    {
+      "id": "TR1604",
+      "text": "My top-up hasn't happened yet.",
+      "intent": "pending_top_up",
+      "queue": "TOPUPS",
+      "oof_pred_intent": "pending_top_up",
+      "oof_pred_queue": "TOPUPS",
+      "p_given": 0.3855,
+      "p_pred": 0.3855
+    },
+    {
+      "id": "TR1815",
+      "text": "What is the highest amount of top ups I'm allowed?",
+      "intent": "top_up_limits",
+      "queue": "TOPUPS",
+      "oof_pred_intent": "top_up_limits",
+      "oof_pred_queue": "TOPUPS",
+      "p_given": 0.3484,
+      "p_pred": 0.3484
+    },
+    {
+      "id": "TR2212",
+      "text": "I transferred some money but it is not here yet",
+      "intent": "transfer_not_received_by_recipient",
+      "queue": "TRANSFERS",
+      "oof_pred_intent": "balance_not_updated_after_bank_transfer",
+      "oof_pred_queue": "TRANSFERS",
+      "p_given": 0.0558,
+      "p_pred": 0.6797
+    },
+    {
+      "id": "TR2835",
+      "text": "I don't recognize this payment at all!  Help!",
+      "intent": "card_payment_not_recognised",
+      "queue": "FRAUD",
+      "oof_pred_intent": "card_payment_not_recognised",
+      "oof_pred_queue": "FRAUD",
+      "p_given": 0.8377,
+      "p_pred": 0.8377
+    },
+    {
+      "id": "TR2957",
+      "text": "Need to report a change of address.",
+      "intent": "edit_personal_details",
+      "queue": "ACCOUNT",
+      "oof_pred_intent": "edit_personal_details",
+      "oof_pred_queue": "ACCOUNT",
+      "p_given": 0.7588,
+      "p_pred": 0.7588
+    },
+    {
+      "id": "TR3211",
+      "text": "Where can the pin be located?",
+      "intent": "get_physical_card",
+      "queue": "CARDS",
+      "oof_pred_intent": "get_physical_card",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.8381,
+      "p_pred": 0.8381
+    },
+    {
+      "id": "TR3446",
+      "text": "Something is wrong with my top up and I can't see it. How do I find it?",
+      "intent": "topping_up_by_card",
+      "queue": "TOPUPS",
+      "oof_pred_intent": "pending_top_up",
+      "oof_pred_queue": "TOPUPS",
+      "p_given": 0.0874,
+      "p_pred": 0.2951
+    },
+    {
+      "id": "TR3492",
+      "text": "What are the limitations on the disposable cards?",
+      "intent": "disposable_card_limits",
+      "queue": "CARDS",
+      "oof_pred_intent": "disposable_card_limits",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.9549,
+      "p_pred": 0.9549
+    },
+    {
+      "id": "TR3540",
+      "text": "Can you tell me if there are limits to disposable virtual cards?",
+      "intent": "disposable_card_limits",
+      "queue": "CARDS",
+      "oof_pred_intent": "disposable_card_limits",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.8346,
+      "p_pred": 0.8346
+    },
+    {
+      "id": "TR3566",
+      "text": "Is there a transaction limit on a disposable card?",
+      "intent": "disposable_card_limits",
+      "queue": "CARDS",
+      "oof_pred_intent": "disposable_card_limits",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.9263,
+      "p_pred": 0.9263
+    },
+    {
+      "id": "TR3591",
+      "text": "My card has been compromised. I see a bunch of online shopping charges that I didn't make. I need to freeze it immediately.",
+      "intent": "compromised_card",
+      "queue": "FRAUD",
+      "oof_pred_intent": "cash_withdrawal_not_recognised",
+      "oof_pred_queue": "FRAUD",
+      "p_given": 0.0565,
+      "p_pred": 0.1896
+    },
+    {
+      "id": "TR3597",
+      "text": "am afraid someone may have gained access to the info on my card.",
+      "intent": "compromised_card",
+      "queue": "FRAUD",
+      "oof_pred_intent": "compromised_card",
+      "oof_pred_queue": "FRAUD",
+      "p_given": 0.4048,
+      "p_pred": 0.4048
+    },
+    {
+      "id": "TR3990",
+      "text": "My withdrawal from the ATM was cancelled.",
+      "intent": "declined_cash_withdrawal",
+      "queue": "CASH",
+      "oof_pred_intent": "declined_cash_withdrawal",
+      "oof_pred_queue": "CASH",
+      "p_given": 0.9427,
+      "p_pred": 0.9427
+    },
+    {
+      "id": "TR4090",
+      "text": "Why is my purchase showing as pending?",
+      "intent": "pending_card_payment",
+      "queue": "CHARGES",
+      "oof_pred_intent": "pending_card_payment",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.7016,
+      "p_pred": 0.7016
+    },
+    {
+      "id": "TR4193",
+      "text": "Is there something wrong with my card payment? It's been pending a really, really long time.",
+      "intent": "pending_card_payment",
+      "queue": "CHARGES",
+      "oof_pred_intent": "pending_card_payment",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.4493,
+      "p_pred": 0.4493
+    },
+    {
+      "id": "TR4354",
+      "text": "Can I receive a refund for an item I purchased?",
+      "intent": "request_refund",
+      "queue": "CHARGES",
+      "oof_pred_intent": "request_refund",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.9878,
+      "p_pred": 0.9878
+    },
+    {
+      "id": "TR4429",
+      "text": "Can I have a refund for one of your products?",
+      "intent": "request_refund",
+      "queue": "CHARGES",
+      "oof_pred_intent": "request_refund",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.6086,
+      "p_pred": 0.6086
+    },
+    {
+      "id": "TR5049",
+      "text": "My card got charged twice for the same thing!",
+      "intent": "transaction_charged_twice",
+      "queue": "CHARGES",
+      "oof_pred_intent": "transaction_charged_twice",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.983,
+      "p_pred": 0.983
+    },
+    {
+      "id": "TR5137",
+      "text": "Hi, I checked my transactions and saw that I was charged twice during a restaurant visit. I would like to get my money back.",
+      "intent": "transaction_charged_twice",
+      "queue": "CHARGES",
+      "oof_pred_intent": "transaction_charged_twice",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.7768,
+      "p_pred": 0.7768
+    },
+    {
+      "id": "TR5208",
+      "text": "Who is giving me my money?",
+      "intent": "verify_source_of_funds",
+      "queue": "ACCOUNT",
+      "oof_pred_intent": "top_up_by_bank_transfer_charge",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.0182,
+      "p_pred": 0.0837
+    },
+    {
+      "id": "TR5425",
+      "text": "I used my card to make a payment and wondered why the payment was reverted?",
+      "intent": "reverted_card_payment?",
+      "queue": "CHARGES",
+      "oof_pred_intent": "reverted_card_payment?",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.8425,
+      "p_pred": 0.8425
+    },
+    {
+      "id": "TR5552",
+      "text": "Change my pin?",
+      "intent": "change_pin",
+      "queue": "CARDS",
+      "oof_pred_intent": "change_pin",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.9973,
+      "p_pred": 0.9973
+    },
+    {
+      "id": "TR5601",
+      "text": "Please tell me how to change my pin.",
+      "intent": "change_pin",
+      "queue": "CARDS",
+      "oof_pred_intent": "change_pin",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.9719,
+      "p_pred": 0.9719
+    },
+    {
+      "id": "TR5717",
+      "text": "Why cant I send money to a beneficiary?",
+      "intent": "beneficiary_not_allowed",
+      "queue": "TRANSFERS",
+      "oof_pred_intent": "beneficiary_not_allowed",
+      "oof_pred_queue": "TRANSFERS",
+      "p_given": 0.8794,
+      "p_pred": 0.8794
+    },
+    {
+      "id": "TR5861",
+      "text": "I was charge a fee that I wasn't told about",
+      "intent": "transfer_fee_charged",
+      "queue": "CHARGES",
+      "oof_pred_intent": "card_payment_fee_charged",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.2562,
+      "p_pred": 0.2928
+    },
+    {
+      "id": "TR6061",
+      "text": "I have questions about how to transfer money to my account.",
+      "intent": "transfer_into_account",
+      "queue": "TRANSFERS",
+      "oof_pred_intent": "transfer_into_account",
+      "oof_pred_queue": "TRANSFERS",
+      "p_given": 0.672,
+      "p_pred": 0.672
+    },
+    {
+      "id": "TR6064",
+      "text": "Can you please explain how to transfer money using the bank transfer process?",
+      "intent": "transfer_into_account",
+      "queue": "TRANSFERS",
+      "oof_pred_intent": "transfer_into_account",
+      "oof_pred_queue": "TRANSFERS",
+      "p_given": 0.9365,
+      "p_pred": 0.9365
+    },
+    {
+      "id": "TR6157",
+      "text": "I am having trouble finding the top-up card verification code.",
+      "intent": "verify_top_up",
+      "queue": "TOPUPS",
+      "oof_pred_intent": "verify_top_up",
+      "oof_pred_queue": "TOPUPS",
+      "p_given": 0.8706,
+      "p_pred": 0.8706
+    },
+    {
+      "id": "TR6229",
+      "text": "Where is the top-up verification code sent?",
+      "intent": "verify_top_up",
+      "queue": "TOPUPS",
+      "oof_pred_intent": "verify_top_up",
+      "oof_pred_queue": "TOPUPS",
+      "p_given": 0.9899,
+      "p_pred": 0.9899
+    },
+    {
+      "id": "TR6235",
+      "text": "What is the verification process for my card?",
+      "intent": "verify_top_up",
+      "queue": "TOPUPS",
+      "oof_pred_intent": "verify_top_up",
+      "oof_pred_queue": "TOPUPS",
+      "p_given": 0.2297,
+      "p_pred": 0.2297
+    },
+    {
+      "id": "TR6264",
+      "text": "I have left my card at my parents house. Can you send me a spare one please to use in the meantime?",
+      "intent": "getting_spare_card",
+      "queue": "CARDS",
+      "oof_pred_intent": "card_delivery_estimate",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.0146,
+      "p_pred": 0.073
+    },
+    {
+      "id": "TR6566",
+      "text": "My Virtual card was rejected for a car rental. Why?",
+      "intent": "virtual_card_not_working",
+      "queue": "CARDS",
+      "oof_pred_intent": "virtual_card_not_working",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.5386,
+      "p_pred": 0.5386
+    },
+    {
+      "id": "TR6613",
+      "text": "what is the exchange rate when i get cash",
+      "intent": "wrong_exchange_rate_for_cash_withdrawal",
+      "queue": "CHARGES",
+      "oof_pred_intent": "wrong_exchange_rate_for_cash_withdrawal",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.72,
+      "p_pred": 0.72
+    },
+    {
+      "id": "TR6694",
+      "text": "I have a question about ATM transactions. Can I take money out of an ATM when I'm traveling abroad? And, can I get the money in my home currancy?",
+      "intent": "wrong_exchange_rate_for_cash_withdrawal",
+      "queue": "CHARGES",
+      "oof_pred_intent": "wrong_exchange_rate_for_cash_withdrawal",
+      "oof_pred_queue": "CHARGES",
+      "p_given": 0.2451,
+      "p_pred": 0.2451
+    },
+    {
+      "id": "TR6833",
+      "text": "I added money but my top-up wasn't processed by the app.",
+      "intent": "top_up_failed",
+      "queue": "TOPUPS",
+      "oof_pred_intent": "pending_top_up",
+      "oof_pred_queue": "TOPUPS",
+      "p_given": 0.255,
+      "p_pred": 0.554
+    },
+    {
+      "id": "TR6857",
+      "text": "I have been trying unsuccessfully to top-up my card.  Is the system down or not working properly?",
+      "intent": "top_up_failed",
+      "queue": "TOPUPS",
+      "oof_pred_intent": "top_up_failed",
+      "oof_pred_queue": "TOPUPS",
+      "p_given": 0.2262,
+      "p_pred": 0.2262
+    },
+    {
+      "id": "TR7092",
+      "text": "I hope you can help me. My account has been compromised from a different town that I haven't been to. Can you please place a hold on my account until I can make it to the bank?",
+      "intent": "cash_withdrawal_not_recognised",
+      "queue": "FRAUD",
+      "oof_pred_intent": "cash_withdrawal_not_recognised",
+      "oof_pred_queue": "FRAUD",
+      "p_given": 0.2802,
+      "p_pred": 0.2802
+    },
+    {
+      "id": "TR7145",
+      "text": "I have a cash withdrawal that I don't recognize.",
+      "intent": "cash_withdrawal_not_recognised",
+      "queue": "FRAUD",
+      "oof_pred_intent": "cash_withdrawal_not_recognised",
+      "oof_pred_queue": "FRAUD",
+      "p_given": 0.7943,
+      "p_pred": 0.7943
+    },
+    {
+      "id": "TR7392",
+      "text": "What steps do I have to take to activate my card?",
+      "intent": "activate_my_card",
+      "queue": "CARDS",
+      "oof_pred_intent": "activate_my_card",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.9577,
+      "p_pred": 0.9577
+    },
+    {
+      "id": "TR7764",
+      "text": "Why is top up not working if I use my American express with my apple pay?",
+      "intent": "apple_pay_or_google_pay",
+      "queue": "CARDS",
+      "oof_pred_intent": "apple_pay_or_google_pay",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.96,
+      "p_pred": 0.96
+    },
+    {
+      "id": "TR7770",
+      "text": "Can apple pay handle top up exchanges?",
+      "intent": "apple_pay_or_google_pay",
+      "queue": "CARDS",
+      "oof_pred_intent": "apple_pay_or_google_pay",
+      "oof_pred_queue": "CARDS",
+      "p_given": 0.919,
+      "p_pred": 0.919
+    }
+  ]
+}

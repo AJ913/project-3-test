@@ -1,0 +1,91 @@
+{
+  "description": "Validation-calibrated per-model operating-point thresholds and temperature scaling",
+  "default_model": "baseline",
+  "models": {
+    "baseline_before": {
+      "temperature": 0.5336,
+      "tau_main": 0.72,
+      "tau_fraud_veto": 0.006,
+      "tau_fraud_route": 0.58,
+      "tau_H": 0.54,
+      "tau_oos": 0.07,
+      "enforce_bayes_cost": true,
+      "enable_lexical_fraud_veto": true,
+      "lexical_fraud_margin": 0.88,
+      "main_confidence_threshold": 0.72,
+      "val_summary": {
+        "tier": "tier1_buffered",
+        "n": 2101,
+        "h": 388,
+        "auto": 1713,
+        "m": 31,
+        "f": 0,
+        "n_fraud": 162,
+        "oos_auto": 5,
+        "n_oos": 100,
+        "misroute_rate": 0.018096906012842966,
+        "auto_rate": 0.8153260352213232,
+        "fraud_rate": 0.0,
+        "oos_rate": 0.05,
+        "cost_per_1000": 2806.2827225130886
+      }
+    },
+    "baseline": {
+      "temperature": 0.58122,
+      "tau_main": 0.75,
+      "tau_fraud_veto": 0.006,
+      "tau_fraud_route": 0.72,
+      "tau_H": 0.42,
+      "tau_oos": 0.07,
+      "enforce_bayes_cost": true,
+      "enable_lexical_fraud_veto": true,
+      "lexical_fraud_margin": 0.88,
+      "main_confidence_threshold": 0.75,
+      "val_summary": {
+        "tier": "tier1_buffered",
+        "n": 2101,
+        "h": 339,
+        "auto": 1762,
+        "m": 25,
+        "f": 0,
+        "n_fraud": 162,
+        "oos_auto": 3,
+        "n_oos": 100,
+        "misroute_rate": 0.014188422247446084,
+        "auto_rate": 0.8386482627320324,
+        "fraud_rate": 0.0,
+        "oos_rate": 0.03,
+        "cost_per_1000": 2412.1846739647785
+      }
+    },
+    "neural": {
+      "temperature": 0.77311,
+      "tau_main": 0.55,
+      "tau_fraud_veto": 0.006,
+      "tau_fraud_route": 0.78,
+      "tau_H": 0.54,
+      "tau_oos": 0.04,
+      "enforce_bayes_cost": true,
+      "enable_lexical_fraud_veto": true,
+      "lexical_fraud_margin": 0.88,
+      "main_confidence_threshold": 0.55,
+      "val_summary": {
+        "tier": "tier1_buffered",
+        "n": 2101,
+        "h": 441,
+        "auto": 1660,
+        "m": 21,
+        "f": 0,
+        "n_fraud": 162,
+        "oos_auto": 3,
+        "n_oos": 100,
+        "misroute_rate": 0.012650602409638554,
+        "auto_rate": 0.7900999524036173,
+        "fraud_rate": 0.0,
+        "oos_rate": 0.03,
+        "cost_per_1000": 2918.6101856258924
+      }
+    }
+  },
+  "model_version": "baseline_v1"
+}

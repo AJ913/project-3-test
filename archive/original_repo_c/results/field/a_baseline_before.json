@@ -1,0 +1,22 @@
+{
+  "gold": "C:\\Users\\roham\\.gemini\\antigravity\\scratch\\support-inbox-triage\\data\\field_a.csv",
+  "pred": "C:\\Users\\roham\\.gemini\\antigravity\\scratch\\support-inbox-triage\\results\\field\\a_baseline_before.csv",
+  "commit": "a2d1935",
+  "n": 360,
+  "auto": 143,
+  "mis": 13,
+  "fraud": 90,
+  "fraud_missed": 2,
+  "oos": 0,
+  "oos_auto": 0,
+  "humans": 217,
+  "cost": 19788.89,
+  "terms": {
+    "Fraud messages auto-routed to a wrong queue": false,
+    "Out-of-scope messages auto-routed": null,
+    "Misroutes among auto-routed messages": false,
+    "Messages auto-routed": false,
+    "Cost per 1,000 messages": false
+  },
+  "all_terms_pass": false
+}

@@ -1,0 +1,4 @@
+# Preserve LF line endings on data CSVs so SHA-256 checksums stay identical across OSes
+data/*.csv text eol=lf
+data/splits/*.csv text eol=lf
+client/* text eol=lf
