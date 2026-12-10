@@ -1,0 +1,6 @@
+{
+  "model_name": "tfidf_lr_wordchar_c",
+  "checkpoint": "artifacts/checkpoints/tfidf_lr_wordchar_c",
+  "selection_rule": "highest validation macro F1 (pre-declared); test macro F1 reported, not used to choose",
+  "evidence": ["results/benchmark/model_comparison.csv", "results/benchmark/significance.json"]
+}
