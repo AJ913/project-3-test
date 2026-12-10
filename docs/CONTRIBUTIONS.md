@@ -32,3 +32,16 @@ Marks are individual. Each member's marks rest on that member's own commits, rev
 | Decisions I own | DEC-001 to DEC-009 |
 | The one number I will defend, and its file | Keyword router leaves 43 of 119 validation fraud messages in a wrong queue, `results/val/keyword.json` |
 | My chapter in the main video (start time) | |
+
+## Banking77 77-class benchmark (consolidation, Dec 2026)
+
+The benchmark re-implements models from three team repositories. Credit for each original implementation follows the source it came from (see `README.md` section 9 and `archive/README.md`). Names below are placeholders until each member confirms them; nothing here claims who wrote what beyond what Git records.
+
+| Role | Member | GitHub | Original work this role draws on |
+|---|---|---|---|
+| NLP data and evaluation engineer | Member 1 (to confirm) | `@handle-1` | Repo A split and data audit (Git: AJ913) |
+| Classical ML engineer | Member 2 (to confirm) | `@handle-2` | TF-IDF models in Repos A, B, C |
+| Deep learning engineer | Member 3 (to confirm) | `@handle-3` | Neural models in Repos A, B, C |
+| MLOps and integration engineer | Member 4 (to confirm) | `@handle-4` | Prediction CLIs and tests in Repos A and C |
+
+Recorded Git authors: Repository A, AJ913 (45 commits); Repository B, "student"; Repository C, "OmRohamare". The notebook `Build_Week_3_newitr1.ipynb` (DistilBERT, MiniLM, MLP) is cited in Repository B but was not available; its author is not recorded.
