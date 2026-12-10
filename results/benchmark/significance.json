@@ -1,0 +1,86 @@
+{
+  "reference": "tfidf_lr_wordchar_c",
+  "n_boot": 2000,
+  "comparisons": [
+    {
+      "rival": "emb_keepstop_b",
+      "macro_f1_difference": 0.018883652889052804,
+      "ci95_low": 0.00984593289384115,
+      "ci95_high": 0.028015181240851235,
+      "share_of_resamples_reference_better": 1.0,
+      "significant_at_95": true
+    },
+    {
+      "rival": "bilstm_c",
+      "macro_f1_difference": -0.003794436250456723,
+      "ci95_low": -0.012552829866722357,
+      "ci95_high": 0.004866907557391659,
+      "share_of_resamples_reference_better": 0.204,
+      "significant_at_95": false
+    },
+    {
+      "rival": "meanemb_own_a",
+      "macro_f1_difference": 0.013919707327189834,
+      "ci95_low": 0.004869260160720912,
+      "ci95_high": 0.023950952600464738,
+      "share_of_resamples_reference_better": 0.998,
+      "significant_at_95": true
+    },
+    {
+      "rival": "meanemb_a",
+      "macro_f1_difference": 0.013919707327189834,
+      "ci95_low": 0.004869260160720912,
+      "ci95_high": 0.023950952600464738,
+      "share_of_resamples_reference_better": 0.998,
+      "significant_at_95": true
+    },
+    {
+      "rival": "tfidf_lr_word_c",
+      "macro_f1_difference": 0.015968994252567148,
+      "ci95_low": 0.00917674094748947,
+      "ci95_high": 0.022652269666054485,
+      "share_of_resamples_reference_better": 1.0,
+      "significant_at_95": true
+    },
+    {
+      "rival": "embbag_mlp_c",
+      "macro_f1_difference": 0.017986006535463783,
+      "ci95_low": 0.007849150034892472,
+      "ci95_high": 0.027846111173380206,
+      "share_of_resamples_reference_better": 0.999,
+      "significant_at_95": true
+    },
+    {
+      "rival": "tfidf_lr_word_b",
+      "macro_f1_difference": 0.020308520920110595,
+      "ci95_low": 0.013042424101718384,
+      "ci95_high": 0.028212523916130487,
+      "share_of_resamples_reference_better": 1.0,
+      "significant_at_95": true
+    },
+    {
+      "rival": "embbag_linear_c",
+      "macro_f1_difference": 0.01932913482072085,
+      "ci95_low": 0.010329087757258206,
+      "ci95_high": 0.028322374260465872,
+      "share_of_resamples_reference_better": 1.0,
+      "significant_at_95": true
+    },
+    {
+      "rival": "tfidf_lr_word_a",
+      "macro_f1_difference": 0.019696121274782485,
+      "ci95_low": 0.012412478455752876,
+      "ci95_high": 0.02735504540337331,
+      "share_of_resamples_reference_better": 1.0,
+      "significant_at_95": true
+    },
+    {
+      "rival": "emb_dropstop_b",
+      "macro_f1_difference": 0.053389012778446654,
+      "ci95_low": 0.04292857413515638,
+      "ci95_high": 0.06498426286547075,
+      "share_of_resamples_reference_better": 1.0,
+      "significant_at_95": true
+    }
+  ]
+}

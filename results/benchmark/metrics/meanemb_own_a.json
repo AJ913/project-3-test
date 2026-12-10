@@ -1,0 +1,304 @@
+{
+  "record": {
+    "model_name": "meanemb_own_a",
+    "family": "neural",
+    "source": "Repo A src/neural_own.py",
+    "accuracy": 0.8887445887445887,
+    "accuracy_std": 0.005810992969116359,
+    "macro_precision": 0.8932092393479169,
+    "macro_precision_std": 0.005525964936782693,
+    "macro_recall": 0.8887445887445888,
+    "macro_recall_std": 0.0058109929691162986,
+    "macro_f1": 0.8889921042287032,
+    "macro_f1_std": 0.005770880017646136,
+    "weighted_precision": 0.8932092393479169,
+    "weighted_precision_std": 0.005525964936782693,
+    "weighted_recall": 0.8887445887445887,
+    "weighted_recall_std": 0.005810992969116359,
+    "weighted_f1": 0.8889921042287032,
+    "weighted_f1_std": 0.005770880017646367,
+    "val_macro_f1": 0.8824632641875249,
+    "val_macro_f1_std": 0.0008539351523266235,
+    "train_macro_f1": 0.9918205211859548,
+    "training_time_seconds": 3.9990640466666414,
+    "inference_latency_ms": 0.13093999996272032,
+    "inference_p95_ms": 0.22257284983879788,
+    "batch_throughput_per_s": 110855.85071856434,
+    "model_size_mb": 0.5948476791381836,
+    "generalization_gap": 0.10282841695725146,
+    "evaluation_samples": 3080,
+    "num_classes": 77,
+    "dataset_split": "train: repo A split (8,482) | val: 1,495 | test: official Banking77 test (3,080)",
+    "random_seed": [
+      42,
+      43,
+      44
+    ],
+    "n_runs": 3
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "training_time_seconds": 4.289773945999968,
+      "train": {
+        "accuracy": 0.994812544211271,
+        "evaluation_samples": 8482,
+        "macro_precision": 0.9950500674399785,
+        "macro_recall": 0.9951263031730261,
+        "macro_f1": 0.9950604411383827,
+        "weighted_precision": 0.9948654866704646,
+        "weighted_recall": 0.994812544211271,
+        "weighted_f1": 0.9948109002319069
+      },
+      "val": {
+        "accuracy": 0.88561872909699,
+        "evaluation_samples": 1495,
+        "macro_precision": 0.8948477676221616,
+        "macro_recall": 0.8797842246548834,
+        "macro_f1": 0.8824690040956119,
+        "weighted_precision": 0.8909265003939977,
+        "weighted_recall": 0.88561872909699,
+        "weighted_f1": 0.8847902578774928
+      },
+      "test": {
+        "accuracy": 0.8951298701298701,
+        "evaluation_samples": 3080,
+        "macro_precision": 0.8989718155777856,
+        "macro_recall": 0.8951298701298701,
+        "macro_f1": 0.8953132846541714,
+        "weighted_precision": 0.8989718155777856,
+        "weighted_recall": 0.8951298701298701,
+        "weighted_f1": 0.8953132846541716
+      },
+      "generalization_gap_macro_f1": 0.09974715648421129,
+      "info": {
+        "best_epoch": 16,
+        "epochs_ran": 21,
+        "best_val_loss": 0.4744636118412018,
+        "vocab_size": 2202
+      },
+      "hyperparameters": {
+        "arch": "OwnMeanEmbed",
+        "scheme": "a",
+        "arch_kwargs": {
+          "embed_dim": 64
+        },
+        "optimizer": "adam",
+        "lr": 0.005,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "max_epochs": 60,
+        "patience": 5,
+        "label_smoothing": 0.0,
+        "class_weights": false,
+        "grad_clip": null,
+        "seed": 42,
+        "vocab_size": 2202
+      }
+    },
+    {
+      "seed": 43,
+      "training_time_seconds": 4.049221077000084,
+      "train": {
+        "accuracy": 0.9925725064843197,
+        "evaluation_samples": 8482,
+        "macro_precision": 0.9925586378792353,
+        "macro_recall": 0.9929307023365387,
+        "macro_f1": 0.9926941715366754,
+        "weighted_precision": 0.9926737776667853,
+        "weighted_recall": 0.9925725064843197,
+        "weighted_f1": 0.992575792395153
+      },
+      "val": {
+        "accuracy": 0.8842809364548495,
+        "evaluation_samples": 1495,
+        "macro_precision": 0.8971745966623215,
+        "macro_recall": 0.8763229217968934,
+        "macro_f1": 0.8816064735495355,
+        "weighted_precision": 0.892629728224345,
+        "weighted_recall": 0.8842809364548495,
+        "weighted_f1": 0.8840952613585668
+      },
+      "test": {
+        "accuracy": 0.8837662337662338,
+        "evaluation_samples": 3080,
+        "macro_precision": 0.8879550153133324,
+        "macro_recall": 0.8837662337662339,
+        "macro_f1": 0.8840052980649994,
+        "weighted_precision": 0.8879550153133324,
+        "weighted_recall": 0.8837662337662338,
+        "weighted_f1": 0.8840052980649992
+      },
+      "generalization_gap_macro_f1": 0.108688873471676,
+      "info": {
+        "best_epoch": 15,
+        "epochs_ran": 20,
+        "best_val_loss": 0.4718037247657776,
+        "vocab_size": 2202
+      },
+      "hyperparameters": {
+        "arch": "OwnMeanEmbed",
+        "scheme": "a",
+        "arch_kwargs": {
+          "embed_dim": 64
+        },
+        "optimizer": "adam",
+        "lr": 0.005,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "max_epochs": 60,
+        "patience": 5,
+        "label_smoothing": 0.0,
+        "class_weights": false,
+        "grad_clip": null,
+        "seed": 43,
+        "vocab_size": 2202
+      }
+    },
+    {
+      "seed": 44,
+      "training_time_seconds": 3.6581971169998724,
+      "train": {
+        "accuracy": 0.9875029474180618,
+        "evaluation_samples": 8482,
+        "macro_precision": 0.9878007676470405,
+        "macro_recall": 0.9877277234823362,
+        "macro_f1": 0.9877069508828061,
+        "weighted_precision": 0.9876018608155316,
+        "weighted_recall": 0.9875029474180618,
+        "weighted_f1": 0.9874998726348454
+      },
+      "val": {
+        "accuracy": 0.8842809364548495,
+        "evaluation_samples": 1495,
+        "macro_precision": 0.8913718062305565,
+        "macro_recall": 0.8810563716179999,
+        "macro_f1": 0.8833143149174271,
+        "weighted_precision": 0.8879639661843588,
+        "weighted_recall": 0.8842809364548495,
+        "weighted_f1": 0.8834785968296491
+      },
+      "test": {
+        "accuracy": 0.8873376623376623,
+        "evaluation_samples": 3080,
+        "macro_precision": 0.8927008871526324,
+        "macro_recall": 0.8873376623376624,
+        "macro_f1": 0.887657729966939,
+        "weighted_precision": 0.8927008871526324,
+        "weighted_recall": 0.8873376623376623,
+        "weighted_f1": 0.8876577299669389
+      },
+      "generalization_gap_macro_f1": 0.1000492209158671,
+      "info": {
+        "best_epoch": 13,
+        "epochs_ran": 18,
+        "best_val_loss": 0.46046334505081177,
+        "vocab_size": 2202
+      },
+      "hyperparameters": {
+        "arch": "OwnMeanEmbed",
+        "scheme": "a",
+        "arch_kwargs": {
+          "embed_dim": 64
+        },
+        "optimizer": "adam",
+        "lr": 0.005,
+        "weight_decay": 0.0,
+        "batch_size": 64,
+        "max_epochs": 60,
+        "patience": 5,
+        "label_smoothing": 0.0,
+        "class_weights": false,
+        "grad_clip": null,
+        "seed": 44,
+        "vocab_size": 2202
+      }
+    }
+  ],
+  "latency": {
+    "p50_ms": 0.13093999996272032,
+    "p95_ms": 0.22257284983879788,
+    "p99_ms": 0.2966077501446307,
+    "mean_ms": 0.14158228499923098,
+    "batch_throughput_per_s": 110855.85071856434,
+    "messages_timed": 1000
+  },
+  "top_confusions": [
+    {
+      "true": "top_up_failed",
+      "predicted": "top_up_reverted",
+      "count": 5
+    },
+    {
+      "true": "verify_my_identity",
+      "predicted": "why_verify_identity",
+      "count": 4
+    },
+    {
+      "true": "top_up_reverted",
+      "predicted": "top_up_failed",
+      "count": 4
+    },
+    {
+      "true": "pending_transfer",
+      "predicted": "balance_not_updated_after_bank_transfer",
+      "count": 4
+    },
+    {
+      "true": "why_verify_identity",
+      "predicted": "unable_to_verify_identity",
+      "count": 4
+    },
+    {
+      "true": "virtual_card_not_working",
+      "predicted": "card_not_working",
+      "count": 4
+    },
+    {
+      "true": "why_verify_identity",
+      "predicted": "verify_my_identity",
+      "count": 4
+    },
+    {
+      "true": "get_physical_card",
+      "predicted": "change_pin",
+      "count": 3
+    },
+    {
+      "true": "virtual_card_not_working",
+      "predicted": "getting_virtual_card",
+      "count": 3
+    },
+    {
+      "true": "declined_card_payment",
+      "predicted": "reverted_card_payment?",
+      "count": 3
+    },
+    {
+      "true": "pending_top_up",
+      "predicted": "top_up_failed",
+      "count": 3
+    },
+    {
+      "true": "get_disposable_virtual_card",
+      "predicted": "disposable_card_limits",
+      "count": 3
+    },
+    {
+      "true": "wrong_exchange_rate_for_cash_withdrawal",
+      "predicted": "cash_withdrawal_charge",
+      "count": 3
+    },
+    {
+      "true": "beneficiary_not_allowed",
+      "predicted": "failed_transfer",
+      "count": 3
+    },
+    {
+      "true": "extra_charge_on_statement",
+      "predicted": "card_payment_fee_charged",
+      "count": 3
+    }
+  ],
+  "checkpoint": "artifacts/checkpoints/meanemb_own_a"
+}
